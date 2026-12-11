@@ -322,6 +322,6 @@ Les 10 dernières questions sont stockées côté navigateur (`localStorage`, cl
 
 ## Recherche Web de l'assistant (décembre 2026)
 
-Première version de l'étape 6, sur demande explicite du visiteur : `POST /api/assistant` accepte `web: true` et ajoute l'outil serveur `openrouter:web_search` (en bêta chez OpenRouter). L'interface réunit les annotations `url_citation` et les liens Markdown de la réponse (`web-sources.js`), car la documentation ne décrit pas les annotations dans le flux Chat Completions.
+Première version de l'étape 6, sur demande explicite du visiteur : `POST /api/assistant` accepte `web: true` et ajoute l'outil serveur `openrouter:web_search` (en bêta chez OpenRouter). L'interface réunit les annotations `url_citation` et les liens Markdown de la réponse (`web-sources.js`), car la documentation ne décrit pas les annotations dans le flux Chat Completions. Un essai en production le 11 décembre 2026 confirme que les annotations arrivent dans `choices[0].delta.annotations` (une recherche, environ 0,008 $ avec Claude Haiku 5.5).
 
-Reste à faire avant une ouverture large : essai réel avec une clé (format des citations, coût par réponse, qualité), plafond de dépense dans le compte OpenRouter, limite de débit partagée entre instances.
+Reste à faire avant une ouverture large : évaluer la qualité et le coût sur davantage de questions et de modèles, plafond de dépense dans le compte OpenRouter, limite de débit partagée entre instances.
