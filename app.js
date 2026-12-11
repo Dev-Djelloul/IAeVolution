@@ -4,6 +4,8 @@ import sourceCatalog from "./sources.json";
 import { getSuggestedAnswer } from "./assistant-locales.js";
 import { ASSISTANT_MODELS } from "./models.js";
 import { collectWebSources } from "./web-sources.js";
+import { buildAnswerMarkdown } from "./export-answer.js";
+import { initFeatures } from "./features.js";
 import {
   formatLocalizedText,
   getLocalizedText,
@@ -1720,6 +1722,53 @@ function renderMarkdownInto(container, markdown) {
   });
 }
 
+function buildAnswerExport(result, webSources) {
+  const markdown = () => buildAnswerMarkdown({
+    question: result.question,
+    answer: result.answer,
+    model: result.model,
+    date: new Date().toISOString().slice(0, 10),
+    sources: result.sources,
+    webSources,
+    labels: {
+      sources: getLocalizedText("Sources"),
+      web: getLocalizedText("Pages Web consultées (non vérifiées par IAeVolution)"),
+      model: getLocalizedText("Modèle utilisé"),
+      caveat: getLocalizedText("Réponse produite par un modèle d'IA via OpenRouter : elle peut contenir des erreurs. Vérifiez les informations importantes dans les sources."),
+    },
+  });
+  const bar = document.createElement("div");
+  bar.className = "assistant-export";
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  const button = (label, action) => {
+    const element = document.createElement("button");
+    element.type = "button";
+    element.className = "assistant-voice-button";
+    element.textContent = getLocalizedText(label);
+    element.addEventListener("click", action);
+    return element;
+  };
+  const copy = button("Copier avec les sources", async () => {
+    try {
+      await navigator.clipboard.writeText(markdown());
+      status.textContent = getLocalizedText("Réponse copiée.");
+    } catch {
+      status.textContent = getLocalizedText("La copie a échoué : utilisez le téléchargement.");
+    }
+  });
+  const download = button("Télécharger (.md)", () => {
+    const url = URL.createObjectURL(new Blob([markdown()], { type: "text/markdown;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "iaevolution-reponse.md";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  bar.append(copy, download, status);
+  return bar;
+}
+
 function renderAiAnswer(result) {
   citationSources = result.sources ?? citationSources;
   const card = document.createElement("article");
@@ -1836,7 +1885,7 @@ function renderAiAnswer(result) {
     webBlock.append(webTitle, list);
     card.append(webBlock);
   }
-  card.append(meta, caveat);
+  card.append(buildAnswerExport(result, webSources), meta, caveat);
   return card;
 }
 
@@ -1876,7 +1925,7 @@ async function processAssistantQuestion(question, speakAnswer = false) {
   try {
     const result = await fetchAiAnswer(question, matches, showStream);
     if (request !== assistantRequest) return;
-    const finalCard = renderAiAnswer({ ...result, sources: citationSources });
+    const finalCard = renderAiAnswer({ ...result, question, sources: citationSources });
     (streamCard ?? status).replaceWith(finalCard);
     assistantResults.querySelector(".assistant-empty")?.remove();
     aiAnswer = result.answer;
@@ -2399,4 +2448,5 @@ document.addEventListener("keydown", (event) => {
 renderTopics();
 initJourneys({ speak: speakJourney, cancel: cancelJourneySpeech });
 initializeTranslation();
+initFeatures();
 initFitTitles();

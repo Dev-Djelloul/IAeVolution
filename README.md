@@ -163,3 +163,6 @@ Le logo remplace la marque de l'en-tête et du pied de page (`.brand-mark`, fond
 - `npm test` vérifie le Worker avec un OpenRouter simulé (aucun coût).
 - Les traductions des ajouts récents sont dans `translation-updates.json` ; elles priment sur le catalogue généré. Elles ont été rédigées par un modèle d'IA et restent à relire.
 - La veille a été complétée le 11 décembre 2026 à partir des pages officielles liées sur chaque entrée.
+- Atelier « Tokens et coût » (`#atelier`) : estimation locale à partir du nombre de caractères et des tarifs de `models.js` ; rien n'est envoyé.
+- Quiz (`#quiz`) : cinq questions dont les explications renvoient aux dossiers.
+- Chaque réponse de l'assistant peut être copiée ou téléchargée en Markdown avec ses sources.

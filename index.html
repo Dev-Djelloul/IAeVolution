@@ -240,6 +240,8 @@
           <section class="toc-group" aria-labelledby="toc-group-refs">
             <h3 id="toc-group-refs"><span>04</span> Repères & outils</h3>
             <ol>
+              <li><a href="#atelier"><strong>Atelier tokens et coût</strong><span>Estimer le prix d'une réponse</span></a></li>
+              <li><a href="#quiz"><strong>Quiz</strong><span>Vérifier ses repères</span></a></li>
               <li><a href="#veille"><strong>Veille</strong><span>Jalons datés et sourcés</span></a></li>
               <li><a href="#glossaire"><strong>Glossaire</strong><span>Les mots de l'IA expliqués simplement</span></a></li>
               <li><a href="#sources"><strong>Sources</strong><span>Registre, méthode et recherche de sources</span></a></li>
@@ -1537,6 +1539,26 @@
         <p class="dossier-disclaimer">Les chiffres et projections sont attribués à leurs sources. Les explications générales sont une synthèse introductive, pas un inventaire exhaustif des sites ou des opérateurs.</p>
       </section>
 
+      <section class="lab-section" id="atelier" aria-labelledby="lab-title">
+        <div class="lab-inner">
+          <p class="eyebrow">ATELIER <span class="dossier-separator">/</span> TOKENS ET COÛT</p>
+          <h2 id="lab-title">Combien coûte une réponse ?</h2>
+          <p class="lab-intro">Écrivez un texte : le site estime son nombre de tokens et le coût d'une réponse avec chaque modèle de l'assistant. Rien n'est envoyé, le calcul reste dans votre navigateur.</p>
+          <form class="lab-form" id="token-lab">
+            <label class="lab-wide" for="lab-text">Votre texte</label>
+            <textarea class="lab-wide" id="lab-text" rows="4" placeholder="Collez ou écrivez un texte…"></textarea>
+            <label>Longueur de la réponse<select id="lab-length"><option value="150">Courte</option><option value="500" selected>Moyenne</option><option value="2000">Longue</option></select></label>
+            <label>Nombre de demandes<select id="lab-requests"><option value="1">1</option><option value="1000" selected>1 000</option><option value="100000">100 000</option></select></label>
+            <p class="lab-wide lab-count"><span>Tokens estimés en entrée</span> <strong data-lab-tokens data-no-translate>0</strong></p>
+            <table class="lab-wide lab-table">
+              <thead><tr><th scope="col">Modèle</th><th scope="col">Coût estimé</th></tr></thead>
+              <tbody data-lab-rows data-no-translate></tbody>
+            </table>
+          </form>
+          <p class="lab-note"><span>Estimation d'après le nombre de caractères : le découpage réel varie selon le modèle et la langue, et la réflexion des modèles n'est pas comptée. Tarifs OpenRouter relevés le</span> <span data-lab-date data-no-translate></span></p>
+        </div>
+      </section>
+
       <section class="watch-section" id="veille" aria-labelledby="watch-title">
         <div class="watch-inner">
           <p class="eyebrow">SUIVRE L'ACTUALITÉ <span class="dossier-separator">/</span> VEILLE</p>
@@ -1600,6 +1622,22 @@
           <div class="glossary-item"><dt>Scénario</dt><dd>Hypothèse chiffrée sur l'avenir. Une projection dépend de ses hypothèses : ce n'est pas un fait observé. <a href="#dossier-prospective">Signaux & prospective ↓</a></dd></div>
         </dl>
         <p class="empty-state glossary-empty" data-glossary-empty hidden>Aucun terme ne correspond à cette recherche.</p>
+      </section>
+
+      <section class="quiz-section" id="quiz" aria-labelledby="quiz-title">
+        <div class="quiz-inner">
+          <p class="eyebrow">TESTER SES REPÈRES <span class="dossier-separator">/</span> QUIZ</p>
+          <h2 id="quiz-title">Cinq questions pour faire le point</h2>
+          <p class="quiz-intro">Une réponse par question. L'explication renvoie au dossier concerné.</p>
+          <ol class="quiz-list">
+            <li class="quiz-question"><h3 id="quiz-q1">Quand vous posez une question à un modèle déjà entraîné, que se passe-t-il ?</h3><div class="quiz-options" role="group" aria-labelledby="quiz-q1"><button class="quiz-option" type="button">Un nouvel entraînement</button><button class="quiz-option" type="button" data-correct>Une inférence</button><button class="quiz-option" type="button">Une collecte de données</button></div><p class="quiz-explanation" role="status" hidden><strong data-quiz-right>Juste.</strong><strong data-quiz-wrong>Pas tout à fait.</strong> <span>L'inférence utilise un modèle déjà entraîné pour produire une réponse.</span> <a href="#dossier-data-centres">Approfondir ↓</a></p></li>
+            <li class="quiz-question"><h3 id="quiz-q2">Qu'est-ce qu'un token ?</h3><div class="quiz-options" role="group" aria-labelledby="quiz-q2"><button class="quiz-option" type="button" data-correct>Un petit morceau de texte</button><button class="quiz-option" type="button">Une puce spécialisée</button><button class="quiz-option" type="button">Une réponse vérifiée</button></div><p class="quiz-explanation" role="status" hidden><strong data-quiz-right>Juste.</strong><strong data-quiz-wrong>Pas tout à fait.</strong> <span>Un modèle lit et produit des morceaux de texte : mots, parties de mots ou signes.</span> <a href="#dossier-ia-generative">Approfondir ↓</a></p></li>
+            <li class="quiz-question"><h3 id="quiz-q3">Un modèle à poids ouverts est-il forcément open source ?</h3><div class="quiz-options" role="group" aria-labelledby="quiz-q3"><button class="quiz-option" type="button">Oui, toujours</button><button class="quiz-option" type="button" data-correct>Non, pas forcément</button><button class="quiz-option" type="button">Seulement s'il est gratuit</button></div><p class="quiz-explanation" role="status" hidden><strong data-quiz-right>Juste.</strong><strong data-quiz-wrong>Pas tout à fait.</strong> <span>Des paramètres téléchargeables ne garantissent ni une licence libre ni l'accès aux données et au code d'entraînement.</span> <a href="#dossier-modeles-ouverts">Approfondir ↓</a></p></li>
+            <li class="quiz-question"><h3 id="quiz-q4">Les 485 TWh estimés par l'AIE pour 2025 concernent…</h3><div class="quiz-options" role="group" aria-labelledby="quiz-q4"><button class="quiz-option" type="button">La seule IA</button><button class="quiz-option" type="button" data-correct>Tous les centres de données</button><button class="quiz-option" type="button">Internet en entier</button></div><p class="quiz-explanation" role="status" hidden><strong data-quiz-right>Juste.</strong><strong data-quiz-wrong>Pas tout à fait.</strong> <span>Ce chiffre couvre tous les centres de données ; l'IA n'en représente qu'une partie.</span> <a href="#dossier-data-centres">Approfondir ↓</a></p></li>
+            <li class="quiz-question"><h3 id="quiz-q5">Un agent s'apprête à supprimer des fichiers. Que faut-il prévoir ?</h3><div class="quiz-options" role="group" aria-labelledby="quiz-q5"><button class="quiz-option" type="button">Rien, il est autonome</button><button class="quiz-option" type="button" data-correct>Une validation humaine</button><button class="quiz-option" type="button">Un texte plus long</button></div><p class="quiz-explanation" role="status" hidden><strong data-quiz-right>Juste.</strong><strong data-quiz-wrong>Pas tout à fait.</strong> <span>Les actions sensibles ou difficiles à annuler attendent la confirmation d'une personne.</span> <a href="#dossier-agents-ia">Approfondir ↓</a></p></li>
+          </ol>
+          <p class="quiz-footer"><span>Bonnes réponses :</span> <strong data-quiz-score data-no-translate></strong> <button class="indicator-filter" type="button" data-quiz-reset>Recommencer</button></p>
+        </div>
       </section>
 
       <section class="sources-section" id="sources" aria-labelledby="sources-title">

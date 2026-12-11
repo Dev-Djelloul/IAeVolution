@@ -6,13 +6,16 @@ if (!response.ok) throw new Error(`Catalogue OpenRouter indisponible (${response
 const catalog = new Map((await response.json()).data.map((model) => [model.id, model]));
 
 let failed = false;
-for (const { id } of ASSISTANT_MODELS) {
+for (const { id, price: listed } of ASSISTANT_MODELS) {
   const model = catalog.get(id);
   if (!model) {
     console.error(`ABSENT     ${id}`);
     failed = true;
   } else if (model.expiration_date) {
     console.error(`EXPIRE LE  ${id} : ${model.expiration_date}`);
+    failed = true;
+  } else if (Math.abs(Number(model.pricing.prompt) * 1e6 - listed.input) > 0.01 || Math.abs(Number(model.pricing.completion) * 1e6 - listed.output) > 0.01) {
+    console.error(`TARIF      ${id} : mettre à jour price dans models.js`);
     failed = true;
   } else {
     const price = (value) => (Number(value) * 1e6).toFixed(2);
