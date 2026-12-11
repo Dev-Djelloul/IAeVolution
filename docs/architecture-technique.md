@@ -4,7 +4,9 @@
 
 IAeVolution est construit avec Vite. Les dossiers, les réponses de l'assistant et le
 catalogue `sources.json` sont éditorialisés dans le dépôt ; il n'existe ni base de données,
-ni collecte programmée, ni appel à un modèle génératif ou à un service de traduction.
+ni collecte programmée, ni appel à un modèle génératif. Les traductions peuvent être
+générées explicitement en amont avec Google Cloud Translation, puis intégrées comme données
+statiques au catalogue local.
 
 La vision produit est celle d'une expérience visuelle et immersive pour donner à voir
 l'IA : images, scènes 3D, robotique, formes et esthétique technologique, en plus des
@@ -72,6 +74,14 @@ ou un service vocal nécessitant un secret depuis le navigateur.
 - Utiliser la boussole comme navigation éditoriale transversale : science, infrastructure,
   histoire, économie et société. Rendre explicite le statut des affirmations (mesure,
   estimation, projection ou analyse) et relier la méthode au registre de sources.
+- La chronologie du panneau « Histoire » expose des jalons datés filtrables par fondements,
+  infrastructures, percées techniques et usages publics. Chaque entrée renvoie à une source ;
+  les filtres annoncent le nombre de résultats et restent utilisables au clavier.
+- Le tableau de bord d'indicateurs rassemble des repères éditorialisés sur l'énergie,
+  l'investissement, l'adoption et l'infrastructure. Chaque valeur conserve sa période, son
+  statut (estimation, projection, enquête ou objectif) et sa source ; les filtres thématiques
+  sont accessibles au clavier. Le tableau n'est pas un flux temps réel et ses périmètres ne
+  doivent pas être comparés sans consulter les méthodes citées.
 - La page `reseaux-mondiaux.html` relie le schéma des grands corridors sous-marins à la
   carte interactive de TeleGeography et aux ressources de résilience de l'UIT, référencées
   dans `sources.json`.
@@ -93,11 +103,18 @@ ou un service vocal nécessitant un secret depuis le navigateur.
 - Ne jamais embarquer de secret, clé fournisseur ou identifiant d'accès dans les assets web.
 - Le sélecteur propose douze langues : français, anglais, espagnol, néerlandais, allemand,
   chinois simplifié, portugais, arabe, hindi, japonais, russe et italien. Les traductions
-  disponibles sont intégrées dans `translation.js` et restent locales ; les textes sans
-  entrée correspondante demeurent en français.
-- Aucune requête, question ou chaîne d'interface n'est envoyée à un service de traduction.
-  Les recherches sont effectuées dans la langue saisie ; la couverture du catalogue local
-  pourra être étendue ultérieurement par des traductions éditoriales vérifiées.
+  éditoriales restent dans `translation.js` et les traductions générées sont intégrées dans
+  `translation-catalog.generated.json`. Les traductions éditoriales priment ; les textes
+  sans entrée correspondante demeurent en français.
+- `npm run translations:extract` rassemble les textes HTML, les chaînes des vues dynamiques
+  et le catalogue de sources, puis affiche le volume estimé. La génération vers les onze
+  langues non françaises exige `GOOGLE_TRANSLATE_API_KEY` local et l'option
+  `--confirm-cost` après vérification de la tarification Google Cloud. La clé n'est jamais
+  embarquée dans le site.
+- Aucun texte de visiteur, question ou requête n'est envoyé à un service de traduction :
+  seuls des textes éditoriaux publics sont transmis lors de cette génération volontaire.
+  À l'exécution, le navigateur ne fait aucune requête à Google pour traduire le contenu.
+  Les recherches restent effectuées dans la langue saisie.
 
 ### Catalogue éditorial et historique
 
@@ -155,6 +172,24 @@ nécessitent. Le scraping généraliste n'est pas le point de départ.
   texte, sous-titres/transcription, commande d'arrêt et confirmation visuelle. Le choix entre
   capacités natives du navigateur et services vocaux côté serveur est à évaluer selon la
   compatibilité, la confidentialité et les coûts.
+- **État du prototype vocal :** le bouton « Parler » active ponctuellement la reconnaissance
+  vocale du navigateur ; lorsque l'API et le modèle le permettent, la reconnaissance est
+  explicitement exécutée sur l'appareil. Un modèle de langue installable est proposé quand le
+  navigateur l'expose ; à défaut, le navigateur peut transmettre l'audio à son fournisseur.
+  Les erreurs distinguent désormais les problèmes de réseau, d'accès au micro, de langue et
+  d'absence de parole. La transcription remplit le champ de recherche et interroge le même
+  corpus éditorial local que la saisie texte. Les résultats et leurs citations restent
+  visibles, puis la synthèse vocale du navigateur peut les lire. Aucun modèle génératif,
+  Worker API, Durable Object ni historique de conversation n'est activé. La compatibilité
+  dépend du navigateur ; celui-ci peut transmettre l'audio à son propre fournisseur, ce qui
+  est indiqué avant l'activation du micro. La saisie texte reste toujours disponible.
+  La visite et l'assistant partagent un sélecteur de voix locale correspondant à la langue,
+  avec une sélection automatique privilégiant les voix identifiées comme naturelles/améliorées.
+  Le choix manuel est conservé dans le navigateur sur l'appareil ; la qualité et les voix
+  réellement exposées dépendent du navigateur et des voix installées. Une voix personnelle
+  macOS peut nécessiter l'autorisation des apps et rester indisponible aux sites web. Si aucune
+  voix locale compatible n'est disponible, la visite reste lisible à l'écran et l'assistant
+  n'active pas de voix distante.
 - **Génération éventuelle :** appel au modèle depuis l'API serveur ; le modèle ne remplace
   ni le corpus ni la validation des sources.
 - Chaque réponse doit distinguer les sources internes des sources Web, citer les passages
@@ -181,11 +216,19 @@ commit ou d'une simple collecte automatique.
 
 ## Confidentialité, sûreté et fiabilité
 
+- L'assistant envoie la question et des extraits du corpus à OpenRouter puis au fournisseur
+  du modèle ; l'interface le signale et affiche le modèle, le coût et un avertissement.
+  La clé `OPENROUTER_API_KEY` reste un secret Cloudflare, jamais exposée au navigateur.
 - Les questions de l'assistant ne sont pas conservées par défaut ; ne stocker aucune
   conversation sans choix explicite, finalité annoncée et durée de conservation définie.
 - Avant l'activation du micro, expliquer la capture vocale et son traitement, demander une
-  action claire et offrir une alternative texte. Ne transmettre l'audio à un tiers que si le
-  traitement et le fournisseur sont explicitement indiqués.
+  action claire et offrir une alternative texte. Le prototype indique que le fournisseur du
+  navigateur peut traiter l'audio ; aucune capture ne démarre sans action explicite.
+- Le prototype vocal actuel ne transmet pas les transcriptions à IAeVolution : la recherche
+  reste locale au navigateur et aucune conversation n'est conservée. La génération passe
+  par le Worker (`/api/assistant`, limite de débit, entrées bornées). Toute évolution vers
+  une reconnaissance ou synthèse côté serveur exigera une nouvelle évaluation
+  des fournisseurs, coûts, limites et règles de conservation.
 - Présenter les résultats Web comme des contenus externes non vérifiés par défaut ; séparer
   clairement publicité éventuelle, résultats éditoriaux IAeVolution et résultats de recherche.
 - Minimiser les journaux techniques et exclure les questions et contenus personnels des
@@ -210,8 +253,8 @@ commit ou d'une simple collecte automatique.
 | 4. Persistance et API | Catalogue durable, historique et API en lecture seule pour le site | L'interface lit le même contenu publié que l'assistant |
 | 5. Recherche évaluée | Corpus approuvé, jeu de questions de référence et mesure des citations | Les réponses pertinentes citent les bonnes preuves et les cas inconnus s'abstiennent |
 | 6. Recherche Web contrôlée | Recherche Web explicite ou déclenchée par intention, résultats séparés du corpus interne | Sources accessibles et citées ; aucune affirmation de couverture exhaustive du Web |
-| 7. Assistant vocal | Parcours vocal et textuel avec transcription, arrêt, lecture et refus traçable | Le parcours reste utilisable sans micro et fonctionne avec des sources internes et Web distinctes |
-| 8. Génération contrôlée | Prototype RAG derrière l'API, désactivable et plafonné | Qualité, confidentialité, coûts et limites sont mesurés avant une ouverture plus large |
+| 7. Assistant vocal | Prototype navigateur à la demande : transcription, recherche locale sourcée, lecture et saisie texte de repli | La compatibilité du navigateur, la confidentialité audio et la qualité de reconnaissance sont évaluées avant tout service vocal côté serveur |
+| 8. Génération contrôlée | Livré : Worker `/api/assistant` vers OpenRouter, repli multi-modèles, niveau/longueur/modèle au choix, coût affiché, limite de débit ; streaming et mémoire de conversation livrés | Qualité, confidentialité, coûts et limites sont mesurés avant une ouverture plus large |
 
 ## Décisions à prendre avant l'étape 2
 
@@ -249,3 +292,36 @@ quatre zones, puis décider si un rendu WebGL apporterait une amélioration util
 parallèle, conserver le contrat de données et le workflow manuel comme fondation. Ne pas
 brancher voix, recherche Web ni modèle avant d'avoir validé les parcours, les exigences de
 confidentialité et les budgets avec l'utilisateur.
+
+## Streaming et mémoire de conversation
+
+`POST /api/assistant` accepte `stream: true` (le Worker relaie le flux SSE d'OpenRouter) et `history` (6 messages max, 700 caractères chacun, rôles `user`/`assistant`, nettoyés par `cleanHistory`). Le client tamponne les lignes `data:`, ignore les commentaires, rend le Markdown de façon progressive et garde l'historique en mémoire de page uniquement.
+
+## Aperçu des sources (`GET /api/preview`)
+
+Le Worker récupère `og:title`, `og:description`, `og:image`, l'icône et `site_name` d'une source pour la carte de survol. Garde-fous contre le SSRF : HTTPS public uniquement (IP, localhost et ports refusés, erreur 400), 4 redirections au plus, chacune revérifiée, lecture plafonnée à 256 Ko, limite de 40 requêtes par minute et par IP, cache 24 h (`caches.default`). Certains sites anti-robot ne renvoient que l'icône.
+
+## Historique des questions
+
+Les 10 dernières questions sont stockées côté navigateur (`localStorage`, clé `iaevolution-question-history`), jamais transmises à IAeVolution ; l'utilisateur peut les effacer.
+
+## Parcours visuels
+
+- `journeys.js` pilote les sept parcours (`[data-journey]`) : onglets, étapes, lecture automatique de 4,5 s et écoute audio. Il reçoit de `app.js` les fonctions `speak` et `cancel`.
+- `journey-art.js` exporte `renderJourneyArt(journeyId, index)` : 30 illustrations SVG sans texte, donc sans traduction.
+- Écoute : `speakJourney` (`app.js`) traduit chaque partie de l'étape, choisit la voix locale préférée et enchaîne les étapes ; un jeton annule toute lecture périmée. Sans voix ou sans `speechSynthesis`, le bouton est masqué.
+- Limite connue : l'encadré d'étape reste dans l'ancienne langue après un changement de langue jusqu'au prochain clic.
+- Scène du hero : flux de données et balayages en SVG/CSS ; le texte SVG s'exprime en unités du viewBox avec `textLength` pour ne pas déborder.
+
+## Page réseaux mondiaux
+
+- `reseaux-mondiaux.js` (point d'entrée Vite `networks`) gère : bascule de mode de la carte, sélection de corridor (`map.dataset.focus` + `[data-corridor-detail]`), légende du câble (`svg.dataset.layer`), compteurs `[data-count]` et apparition au défilement via `IntersectionObserver` (désactivés avec `prefers-reduced-motion`).
+- Le CSS de focus des corridors repose sur `.network-map[data-focus]` ; les paquets de données sont des `<animateMotion>` dans `g.map-packets`.
+- Écoute : le texte est lu dans le DOM déjà traduit, avec `document.documentElement.lang` ; la voix suit la préférence `iaevolution:speech-voice`. Un jeton (`listenToken`) annule toute lecture périmée ; l'écoute s'arrête au changement de langue. Sans `speechSynthesis`, le bouton est masqué.
+- La page appelle `initializeTranslation()` : les nouveaux textes doivent être dans le HTML pour être extraits par `npm run translations:extract`.
+
+## Recherche Web de l'assistant (décembre 2026)
+
+Première version de l'étape 6, sur demande explicite du visiteur : `POST /api/assistant` accepte `web: true` et ajoute l'outil serveur `openrouter:web_search` (en bêta chez OpenRouter). L'interface réunit les annotations `url_citation` et les liens Markdown de la réponse (`web-sources.js`), car la documentation ne décrit pas les annotations dans le flux Chat Completions. Un essai en production le 11 décembre 2026 confirme que les annotations arrivent dans `choices[0].delta.annotations` (une recherche, environ 0,008 $ avec Claude Haiku 5.5).
+
+Reste à faire avant une ouverture large : évaluer la qualité et le coût sur davantage de questions et de modèles, plafond de dépense dans le compte OpenRouter, limite de débit partagée entre instances.

@@ -2,3 +2,9 @@ node_modules/
 dist/
 .wrangler/
 .DS_Store
+translation-source.json
+
+# Secrets locaux (ne jamais commiter)
+.dev.vars
+.env
+.env.*

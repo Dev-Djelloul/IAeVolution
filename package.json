@@ -1,6 +1,8 @@
 {
   "devDependencies": {
+    "topojson-client": "^3.1.0",
     "vite": "^8.3.5",
+    "world-atlas": "^2.0.2",
     "wrangler": "^4.153.0"
   },
   "name": "iaevolution",
@@ -14,6 +16,10 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "start": "vite preview --host 0.0.0.0"
+    "start": "vite preview --host 0.0.0.0",
+    "translations:extract": "node scripts/generate-translations.mjs --extract",
+    "translations:generate": "node scripts/generate-translations.mjs --translate",
+    "models:check": "node scripts/check-models.mjs",
+    "test": "node --test"
   }
 }
