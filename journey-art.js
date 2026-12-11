@@ -50,6 +50,13 @@ export const journeyArt = {
     p("M60 118 H130 L130 70 L180 40", "ji-arm") + c(130, 118, 9, "ji-pulse") + c(130, 70, 9, "ji-pulse ji-d1") + c(180, 40, 7, "ji-pulse ji-d2") + p("M146 70 A16 16 0 0 0 138 56", "ji-faint"),
     c(120, 70, 22, "ji-core") + c(120, 70, 6, "ji-pulse") + `<circle class="ji-zone" cx="120" cy="70" r="52"/>` + p("M120 22 l26 10 v20 q0 18 -26 28 q-26 -10 -26 -28 v-20 z", "ji-shield"),
   ],
+  "journey-agent": [
+    c(48, 62, 12) + p("M28 112 q20 -34 40 0", "") + r(110, 34, 100, 66, "ji-core") + c(160, 67, 18, "ji-faint") + c(160, 67, 6, "ji-pulse") + p("M72 66 H108", "ji-flow") + packet("M72 66 H108", 1.8),
+    r(30, 52, 44, 36, "ji-core") + [24, 58, 92].map((y, i) => r(142, y, 68, 24, `ji-chip ji-d${i}`)).join("") + p("M74 70 L142 36 M74 70 H142 M74 70 L142 104", "ji-flow") + packet("M74 70 L142 36", 2) + p("M152 36 l5 5 l9 -10", "ji-check"),
+    c(120, 70, 22, "ji-core") + c(120, 70, 6, "ji-pulse") + r(24, 18, 40, 30) + r(176, 18, 40, 30, "ji-d1") + r(24, 94, 40, 30, "ji-d2") + r(176, 94, 40, 30, "ji-d3") + p("M102 58 L64 40 M138 58 L176 40 M102 82 L64 102 M138 82 L176 102", "ji-flow") + packet("M102 58 L64 40", 2) + packet("M138 82 L176 102", 2, 1),
+    p("M120 24 A46 46 0 0 1 166 70", "ji-spin-a") + p("M166 70 A46 46 0 0 1 120 116", "ji-spin-a ji-d1") + p("M120 116 A46 46 0 0 1 74 70", "ji-spin-a ji-d2") + p("M74 70 A46 46 0 0 1 120 24", "ji-spin-a ji-d3") + c(120, 24, 7, "ji-pulse") + c(166, 70, 7, "ji-pulse ji-d1") + c(120, 116, 7, "ji-pulse ji-d2") + c(74, 70, 7, "ji-pulse ji-d3"),
+    p("M120 20 l34 12 v26 q0 24 -34 38 q-34 -14 -34 -38 v-26 z", "ji-shield") + p("M105 58 l11 11 l20 -23", "ji-check") + r(70, 108, 44, 20, "ji-core") + r(126, 108, 44, 20),
+  ],
 };
 
 export function renderJourneyArt(journeyId, index) {

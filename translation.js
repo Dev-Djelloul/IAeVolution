@@ -1,4 +1,6 @@
 import generatedCatalog from "./translation-catalog.generated.json";
+// Traductions rédigées à la main pour les ajouts récents ; elles priment sur le catalogue généré.
+import editorialUpdates from "./translation-updates.json";
 
 const languages = {
   fr: { name: "Français", direction: "ltr" },
@@ -2052,6 +2054,8 @@ for (const [language, translations] of Object.entries(topicCardTranslations)) {
 for (const [language, translations] of Object.entries(topicSectionTranslations)) {
   Object.assign(dictionaries[language], translations);
 }
+
+for (const [language, entries] of Object.entries(editorialUpdates)) Object.assign((dictionaries[language] ??= {}), entries);
 
 const languageSelect = document.querySelector("#language-select");
 const records = new WeakMap();

@@ -208,7 +208,7 @@
               <li><a href="#boussole"><strong>Notre boussole</strong><span>Les cinq axes d'entrée pour lire l'IA</span></a></li>
               <li><a href="#assistant"><strong>Assistant sourcé</strong><span>Poser une question, à l'écrit ou à la voix</span></a></li>
               <li><a href="#parcours-visuel"><strong>Parcours visuel</strong><span>Visite guidée : du courant au calcul</span></a></li>
-              <li><a href="#parcours-visuels"><strong>Parcours visuels animés</strong><span>Six trajets : question, puce, modèle, énergie, mot, robot</span></a></li>
+              <li><a href="#parcours-visuels"><strong>Parcours visuels animés</strong><span>Sept trajets : question, puce, modèle, énergie, mot, robot, agent</span></a></li>
               <li><a href="#parcours-apprentissage"><strong>Parcours d'apprentissage</strong><span>De débutant à expert</span></a></li>
               <li><a href="reseaux-mondiaux.html"><strong>Réseaux mondiaux</strong><span>Page dédiée : les connexions sous les océans</span></a></li>
             </ol>
@@ -284,12 +284,13 @@
                 <label for="assistant-model">Modèle</label>
                 <select id="assistant-model" name="model">
                   <option value="auto">Automatique (recommandé)</option>
-                  <option value="openai/gpt-4o-mini">OpenAI · GPT-4o mini</option>
-                  <option value="google/gemini-2.0-flash-001">Google · Gemini 2.0 Flash</option>
-                  <option value="anthropic/claude-3.5-haiku">Anthropic · Claude 3.5 Haiku</option>
                 </select>
               </div>
               <button class="assistant-new-chat" id="assistant-new-chat" type="button" hidden><span class="assistant-new-chat-count" id="assistant-chat-count"></span><span class="assistant-new-chat-label">Nouvelle conversation</span></button>
+            </div>
+            <div class="assistant-web">
+              <label class="assistant-switch"><input type="checkbox" id="assistant-web" aria-describedby="assistant-web-help"><span class="switch-track" aria-hidden="true"></span><span class="switch-label">Chercher aussi sur le Web</span></label>
+              <p class="assistant-web-help" id="assistant-web-help">Pour l'actualité récente. Votre question est alors aussi transmise à un moteur de recherche (Exa, via OpenRouter). Les pages trouvées sont listées à part et ne sont pas vérifiées par IAeVolution.</p>
             </div>
           </form>
           <div class="assistant-voice-panel" role="group" aria-labelledby="assistant-voice-title">
@@ -670,9 +671,9 @@
 
       <section class="journeys-section" id="parcours-visuels" aria-labelledby="journeys-title">
         <div class="journeys-inner">
-          <p class="eyebrow">PARCOURS VISUELS <span class="dossier-separator">/</span> SIX TRAJETS ANIMÉS</p>
-          <h2 id="journeys-title">Six trajets pour voir l'IA fonctionner</h2>
-          <p class="journeys-intro">De la question que vous tapez au calcul dans un centre de données, de la puce au robot : choisissez un trajet, avancez étape par étape ou laissez-le défiler. Ce sont des schémas pédagogiques, simplifiés et non à l'échelle.</p>
+          <p class="eyebrow">PARCOURS VISUELS <span class="dossier-separator">/</span> SEPT TRAJETS ANIMÉS</p>
+          <h2 id="journeys-title">Sept trajets pour voir l'IA fonctionner</h2>
+          <p class="journeys-intro">De la question que vous tapez au calcul dans un centre de données, de la puce au robot et à l'agent : choisissez un trajet, avancez étape par étape ou laissez-le défiler. Ce sont des schémas pédagogiques, simplifiés et non à l'échelle.</p>
           <div class="journey-tabs" role="tablist" aria-label="Choisir un parcours visuel">
             <button class="journey-tab is-active" type="button" role="tab" id="journey-tab-requete" aria-selected="true" aria-controls="journey-requete" data-journey-tab="journey-requete"><span>01</span> Une question</button>
             <button class="journey-tab" type="button" role="tab" id="journey-tab-puce" aria-selected="false" aria-controls="journey-puce" data-journey-tab="journey-puce" tabindex="-1"><span>02</span> Une puce</button>
@@ -680,6 +681,7 @@
             <button class="journey-tab" type="button" role="tab" id="journey-tab-energie" aria-selected="false" aria-controls="journey-energie" data-journey-tab="journey-energie" tabindex="-1"><span>04</span> Énergie et chaleur</button>
             <button class="journey-tab" type="button" role="tab" id="journey-tab-jeton" aria-selected="false" aria-controls="journey-jeton" data-journey-tab="journey-jeton" tabindex="-1"><span>05</span> Un mot</button>
             <button class="journey-tab" type="button" role="tab" id="journey-tab-robot" aria-selected="false" aria-controls="journey-robot" data-journey-tab="journey-robot" tabindex="-1"><span>06</span> Un robot</button>
+            <button class="journey-tab" type="button" role="tab" id="journey-tab-agent" aria-selected="false" aria-controls="journey-agent" data-journey-tab="journey-agent" tabindex="-1"><span>07</span> Un agent</button>
           </div>
 
           <article class="journey-panel" id="journey-requete" role="tabpanel" aria-labelledby="journey-tab-requete" data-journey>
@@ -835,6 +837,32 @@
               <button class="journey-btn" type="button" data-journey-next>Suivant</button>
               <a class="journey-link" href="https://www.osha.gov/robotics" target="_blank" rel="noopener noreferrer">Source : OSHA · Sécurité robotique ↗</a>
               <a class="journey-link journey-link-dossier" href="#explorer">Explorer les dossiers ↗</a>
+            </div>
+          </article>
+
+          <article class="journey-panel" id="journey-agent" role="tabpanel" aria-labelledby="journey-tab-agent" data-journey hidden>
+            <header class="journey-head">
+              <div>
+                <p class="eyebrow">PARCOURS 07 <span class="dossier-separator">/</span> 5 ÉTAPES</p>
+                <h3>De la demande à l'action</h3>
+                <p>La boucle d'un agent d'IA, et les points où l'humain intervient.</p>
+              </div>
+              <p class="journey-counter" aria-live="polite">Étape <span data-journey-current>1</span> / 5</p>
+            </header>
+            <ol class="journey-track" style="--steps:5">
+              <li class="journey-step is-active"><button class="journey-node" type="button" aria-current="step"><span class="journey-node-index">01</span><span class="journey-node-name">La mission</span></button><div class="journey-detail"><h4>Vous confiez un objectif</h4><p>Au lieu d'une simple question, vous demandez un résultat : par exemple comparer trois documents et préparer un tableau.</p><p class="journey-fact"><strong>Objectif → résultat</strong><span>Plus l'objectif et ses limites sont précis, plus le travail est contrôlable.</span></p></div></li>
+              <li class="journey-step"><button class="journey-node" type="button"><span class="journey-node-index">02</span><span class="journey-node-name">Le plan</span></button><div class="journey-detail"><h4>Le modèle découpe le travail</h4><p>Le modèle propose une suite d'étapes et choisit la première. Ce plan peut changer au fil de ce qu'il découvre.</p><p class="journey-fact"><strong>Un plan révisable</strong><span>Un plan convaincant n'est pas forcément un bon plan.</span></p></div></li>
+              <li class="journey-step"><button class="journey-node" type="button"><span class="journey-node-index">03</span><span class="journey-node-name">Les outils</span></button><div class="journey-detail"><h4>Il agit par des outils</h4><p>Recherche, fichiers, code ou services en ligne : l'agent appelle des outils, souvent reliés par des protocoles ouverts comme MCP.</p><p class="journey-fact"><strong>Modèle + outils</strong><span>Chaque outil ouvert à l'agent élargit ce qu'il peut faire, y compris par erreur.</span></p></div></li>
+              <li class="journey-step"><button class="journey-node" type="button"><span class="journey-node-index">04</span><span class="journey-node-name">L'observation</span></button><div class="journey-detail"><h4>Il lit le résultat et recommence</h4><p>La réponse de chaque outil revient au modèle, qui vérifie, corrige et enchaîne l'étape suivante. Les textes trouvés peuvent contenir des instructions piégées.</p><p class="journey-fact"><strong>Agir → observer → ajuster</strong><span>Les contenus externes sont des données, jamais des ordres.</span></p></div></li>
+              <li class="journey-step"><button class="journey-node" type="button"><span class="journey-node-index">05</span><span class="journey-node-name">Le contrôle</span></button><div class="journey-detail"><h4>Une personne garde la main</h4><p>Les actions sensibles, comme payer, publier ou supprimer, attendent une validation. Les actions sont journalisées et peuvent être interrompues.</p><p class="journey-fact"><strong>Validation humaine</strong><span>La responsabilité ne se délègue pas à l'outil.</span></p></div></li>
+            </ol>
+            <div class="journey-controls">
+              <button class="journey-btn" type="button" data-journey-prev>Précédent</button>
+              <button class="journey-btn journey-btn-primary" type="button" data-journey-play aria-pressed="false"><span data-play-label>Lecture automatique</span><span data-pause-label hidden>Pause</span></button>
+              <button class="journey-btn" type="button" data-journey-listen aria-pressed="false"><span data-listen-label>Écouter ce parcours</span><span data-unlisten-label hidden>Arrêter l'écoute</span></button>
+              <button class="journey-btn" type="button" data-journey-next>Suivant</button>
+              <a class="journey-link" href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Source : Linux Foundation · AAIF ↗</a>
+              <a class="journey-link journey-link-dossier" href="#dossier-agents-ia">Lire le dossier ↗</a>
             </div>
           </article>
         </div>
@@ -1516,11 +1544,21 @@
           <p class="watch-intro">Une sélection de repères vérifiables, du plus récent au plus ancien. Chaque entrée renvoie au texte ou à la publication d'origine. Cette liste est mise à jour par l'équipe éditoriale : elle n'est pas un flux en temps réel.</p>
           <div class="watch-filters" role="group" aria-label="Filtrer la veille par thème">
             <button class="indicator-filter" type="button" data-watch-filter="all" aria-pressed="true">Tout</button>
+            <button class="indicator-filter" type="button" data-watch-filter="modeles" aria-pressed="false">Modèles</button>
             <button class="indicator-filter" type="button" data-watch-filter="regulation" aria-pressed="false">Régulation</button>
             <button class="indicator-filter" type="button" data-watch-filter="gouvernance" aria-pressed="false">Gouvernance</button>
             <button class="indicator-filter" type="button" data-watch-filter="energie" aria-pressed="false">Énergie</button>
           </div>
           <div class="watch-list">
+            <article class="watch-item" data-watch-category="regulation"><time datetime="2026-12-02">2 décembre 2026</time><span class="watch-cat">Régulation</span><h3>Interdiction européenne des applications de « dénudage »</h3><p>L'interdiction introduite par l'AI Omnibus contre la génération d'images intimes sans consentement devient applicable.</p><a class="inline-source" href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener noreferrer">Commission européenne <span aria-hidden="true">↗</span></a></article>
+            <article class="watch-item" data-watch-category="modeles"><time datetime="2026-10-06">6 octobre 2026</time><span class="watch-cat">Modèles</span><h3>Mistral présente Mistral Large 4</h3><p>L'éditeur européen ouvre en préversion un modèle multimodal d'environ mille milliards de paramètres. L'annonce prévoyait la publication des poids avant la fin du mois.</p><a class="inline-source" href="https://mistral.ai/news/mistral-large-4" target="_blank" rel="noopener noreferrer">Annonce de Mistral <span aria-hidden="true">↗</span></a></article>
+            <article class="watch-item" data-watch-category="modeles"><time datetime="2026-09-30">30 septembre 2026</time><span class="watch-cat">Modèles</span><h3>Google annonce Gemini 4 Argon</h3><p>Le modèle est d'abord réservé à des spécialistes de la cyberdéfense de confiance, avant un accès plus large annoncé pour plus tard.</p><a class="inline-source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/" target="_blank" rel="noopener noreferrer">Annonce de Google <span aria-hidden="true">↗</span></a></article>
+            <article class="watch-item" data-watch-category="modeles"><time datetime="2026-09-22">22 septembre 2026</time><span class="watch-cat">Modèles</span><h3>Anthropic publie Claude Opus 5.5</h3><p>Selon l'éditeur, ce premier modèle de la famille 5.5 coûte environ 40 % de moins à faire fonctionner qu'Opus 5 sur des usages courants.</p><a class="inline-source" href="https://www.anthropic.com/news/claude-opus-5-5" target="_blank" rel="noopener noreferrer">Annonce d'Anthropic <span aria-hidden="true">↗</span></a></article>
+            <article class="watch-item" data-watch-category="modeles"><time datetime="2026-09">septembre 2026</time><span class="watch-cat">Modèles</span><h3>OpenAI lance la génération GPT-6</h3><p>GPT-6 Astra est d'abord déployé auprès d'un nombre limité d'organisations. L'éditeur indique qu'il atteint son seuil « critique » en cybersécurité.</p><a class="inline-source" href="https://openai.com/index/gpt-6-astra/" target="_blank" rel="noopener noreferrer">Annonce d'OpenAI <span aria-hidden="true">↗</span></a></article>
+            <article class="watch-item" data-watch-category="regulation"><time datetime="2026-08-02">2 août 2026</time><span class="watch-cat">Régulation</span><h3>Le règlement européen sur l'IA devient applicable</h3><p>Le Bureau de l'IA et les autorités nationales le font respecter, avec des exceptions et des échéances différées.</p><a class="inline-source" href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener noreferrer">Commission européenne <span aria-hidden="true">↗</span></a></article>
+            <article class="watch-item" data-watch-category="regulation"><time datetime="2026-07-27">27 juillet 2026</time><span class="watch-cat">Régulation</span><h3>Report des obligations pour les systèmes à haut risque</h3><p>L'AI Omnibus entre en vigueur : les règles s'appliqueront le 2 décembre 2027 aux systèmes à haut risque autonomes, et le 2 août 2028 à ceux intégrés à des produits.</p><a class="inline-source" href="https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force" target="_blank" rel="noopener noreferrer">Commission européenne <span aria-hidden="true">↗</span></a></article>
+            <article class="watch-item" data-watch-category="energie"><time datetime="2026">2026</time><span class="watch-cat">Énergie</span><h3>L'AIE actualise ses chiffres sur l'énergie et l'IA</h3><p>La consommation électrique des centres de données a crû de 17 % en 2025, à environ 485 TWh. L'agence projette environ 950 TWh en 2030 : ce chiffre est un scénario, pas une mesure.</p><a class="inline-source" href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary" target="_blank" rel="noopener noreferrer">Rapport de l'AIE <span aria-hidden="true">↗</span></a></article>
+            <article class="watch-item" data-watch-category="gouvernance"><time datetime="2025-12-09">9 décembre 2025</time><span class="watch-cat">Gouvernance</span><h3>Une fondation pour les standards des agents</h3><p>La Linux Foundation crée l'Agentic AI Foundation, qui accueille notamment le protocole MCP et la convention AGENTS.md.</p><a class="inline-source" href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Communiqué de la Linux Foundation <span aria-hidden="true">↗</span></a></article>
             <article class="watch-item" data-watch-category="energie"><time datetime="2025-04">avril 2025</time><span class="watch-cat">Énergie</span><h3>Le rapport Energy and AI de l'AIE</h3><p>L'Agence internationale de l'énergie publie une analyse de la demande électrique liée à l'IA et aux centres de données, avec des scénarios à distinguer des mesures observées.</p><a class="inline-source" href="https://www.iea.org/reports/energy-and-ai" target="_blank" rel="noopener noreferrer">Rapport de l'AIE <span aria-hidden="true">↗</span></a></article>
             <article class="watch-item" data-watch-category="regulation"><time datetime="2025-08-02">2 août 2025</time><span class="watch-cat">Régulation</span><h3>Obligations pour les modèles d'IA à usage général</h3><p>Date d'application prévue par le règlement européen sur l'IA pour les obligations visant les modèles à usage général.</p><a class="inline-source" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener noreferrer">Règlement (UE) 2024/1689 <span aria-hidden="true">↗</span></a></article>
             <article class="watch-item" data-watch-category="regulation"><time datetime="2024-08-01">1er août 2024</time><span class="watch-cat">Régulation</span><h3>Entrée en vigueur du règlement européen sur l'IA</h3><p>Le règlement (UE) 2024/1689 entre en vigueur ; ses dispositions s'appliquent ensuite par étapes.</p><a class="inline-source" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener noreferrer">Règlement (UE) 2024/1689 <span aria-hidden="true">↗</span></a></article>
@@ -1549,6 +1587,8 @@
           <div class="glossary-item"><dt>Entraînement</dt><dd>Phase où le modèle ajuste ses paramètres à partir de données. Elle demande beaucoup de calcul et d'énergie. <a href="#dossier-data-centres">Infrastructure ↓</a></dd></div>
           <div class="glossary-item"><dt>Inférence</dt><dd>Utilisation d'un modèle déjà entraîné pour produire une réponse. C'est ce qui se passe à chaque question posée. <a href="#dossier-data-centres">Infrastructure ↓</a></dd></div>
           <div class="glossary-item"><dt>Agent</dt><dd>Système qui relie un modèle à des outils pour accomplir des actions par étapes. Il demande des garde-fous et une validation humaine pour les actes sensibles. <a href="#dossier-agents-ia">Systèmes agents ↓</a></dd></div>
+          <div class="glossary-item"><dt>Protocole MCP</dt><dd>Model Context Protocol : convention ouverte qui permet de brancher un assistant ou un agent à des outils et à des données de la même façon d'un logiciel à l'autre. <a href="#dossier-agents-ia">Systèmes agents ↓</a></dd></div>
+          <div class="glossary-item"><dt>Modèle de raisonnement</dt><dd>Modèle qui produit des étapes de réflexion avant de répondre. Cela peut aider sur les problèmes complexes, au prix de plus de temps et de tokens, sans garantir l'exactitude. <a href="#dossier-ia-generative">Modèles génératifs ↓</a></dd></div>
           <div class="glossary-item"><dt>Poids ouverts</dt><dd>Modèle dont les paramètres peuvent être téléchargés et exécutés sous conditions de licence. Ce n'est pas forcément de l'open source complet. <a href="#dossier-modeles-ouverts">Écosystème des modèles ↓</a></dd></div>
           <div class="glossary-item"><dt>Multimodal</dt><dd>Se dit d'un modèle capable de traiter plusieurs types de contenus : texte, image, audio ou vidéo. <a href="#comparateur-modeles">Comparateur ↓</a></dd></div>
           <div class="glossary-item"><dt>Biais</dt><dd>Écart systématique des résultats d'un système, souvent issu des données ou de la conception, qui peut défavoriser certains groupes. <a href="#dossier-ia-responsable">Risques & responsabilités ↓</a></dd></div>

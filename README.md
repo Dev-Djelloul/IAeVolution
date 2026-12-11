@@ -136,8 +136,8 @@ Une prochaine étape pourra concevoir la collecte, la validation et l'historique
 
 ### Parcours visuels et scène du hero
 
-- Six parcours de cinq étapes (une question, une puce, un modèle, énergie et chaleur, un mot, un robot) dans `#parcours-visuels` : onglets au clavier, étapes, lecture automatique, source et lien vers un dossier (`journeys.js`).
-- Chaque étape a une illustration SVG animée sans texte (`journey-art.js`, 30 dessins) ; les animations sont figées avec `prefers-reduced-motion`.
+- Sept parcours de cinq étapes (une question, une puce, un modèle, énergie et chaleur, un mot, un robot, un agent) dans `#parcours-visuels` : onglets au clavier, étapes, lecture automatique, source et lien vers un dossier (`journeys.js`).
+- Chaque étape a une illustration SVG animée sans texte (`journey-art.js`, 35 dessins) ; les animations sont figées avec `prefers-reduced-motion`.
 - « Écouter ce parcours » lit les étapes avec la synthèse vocale locale du navigateur, dans la langue du site et avec la voix choisie dans les réglages de l'assistant ; rien n'est envoyé à un service.
 - La scène du hero (maquette 3D CSS, vue illustrée SVG) porte des animations et des flux de données animés (`animateMotion`).
 - Les cartes du site sont de vraies cartes (Natural Earth, projection de Miller, `scripts/build-world-map.mjs`) et le menu de navigation reste visible au défilement.
@@ -155,3 +155,11 @@ Une prochaine étape pourra concevoir la collecte, la validation et l'historique
 Le logo (`public/favicon.svg`) reprend la marque du site : tuile sombre, anneau teal, arc lime et trois barres ascendantes. Le dossier `public/` est copié à la racine de `dist` : `favicon.svg`, `favicon.ico` (16/32/48), `favicon-48.png` (multiple de 48 px, recommandé par Google), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` et `site.webmanifest`. Les balises `<link>` sont dans le `<head>` des deux pages.
 
 Le logo remplace la marque de l'en-tête et du pied de page (`.brand-mark`, fond CSS). `public/og-image.png` (1200×630, généré par `node scripts/make-og-image.mjs`) sert à l'aperçu de partage (balises Open Graph / Twitter), et `public/sitemap.xml` + `public/robots.txt` aident l'indexation Google.
+
+## Modèles, recherche Web et tests
+
+- Les modèles proposés sont définis une seule fois dans `models.js` (Worker et interface). Vérifiez qu'ils existent encore avec `npm run models:check`. La variable `OPENROUTER_MODELS` change la liste de repli ; trois modèles au plus sont envoyés à OpenRouter.
+- « Chercher aussi sur le Web » est désactivé par défaut. Activé, il ajoute l'outil `openrouter:web_search` (Exa, 3 résultats par recherche, 6 au total, 4 requêtes par minute et par IP, limite propre à chaque instance du Worker). La question est alors aussi transmise à Exa, et chaque recherche est facturée en plus des tokens. Les pages consultées sont listées à part des repères du corpus.
+- `npm test` vérifie le Worker avec un OpenRouter simulé (aucun coût).
+- Les traductions des ajouts récents sont dans `translation-updates.json` ; elles priment sur le catalogue généré. Elles ont été rédigées par un modèle d'IA et restent à relire.
+- La veille a été complétée le 11 décembre 2026 à partir des pages officielles liées sur chaque entrée.

@@ -2,6 +2,8 @@ import { initFitTitles } from "./fit-titles.js";
 import { initJourneys } from "./journeys.js";
 import sourceCatalog from "./sources.json";
 import { getSuggestedAnswer } from "./assistant-locales.js";
+import { ASSISTANT_MODELS } from "./models.js";
+import { collectWebSources } from "./web-sources.js";
 import {
   formatLocalizedText,
   getLocalizedText,
@@ -1234,7 +1236,7 @@ function setAssistantVoiceStatus(message) {
 let assistantSpeechRequest = 0;
 
 function cleanSpokenText(text) {
-  return text.replace(/\[\d+\]/g, "").replace(/[*#_`]/g, "").slice(0, 3000);
+  return text.replace(/\[([^\]]+)\]\(https:[^\s)]*\)/g, "$1").replace(/\[\d+\]/g, "").replace(/[*#_`]/g, "").slice(0, 3000);
 }
 
 function estimateReadingSeconds(text) {
@@ -1320,14 +1322,10 @@ async function speakAssistantResults(matches, overrideText = "", progress = null
   window.speechSynthesis.speak(utterance);
 }
 
-const modelProfiles = [
-  { match: "openai/gpt-4o-mini", provider: "OpenAI", description: "Modèle polyvalent, rapide et économique, adapté aux questions de compréhension générale." },
-  { match: "google/gemini-2.0-flash", provider: "Google", description: "Modèle rapide et multimodal, adapté aux réponses synthétiques." },
-  { match: "anthropic/claude-3.5-haiku", provider: "Anthropic", description: "Modèle compact et rapide, orienté vers des réponses nuancées et prudentes." },
-];
+document.querySelector("#assistant-model")?.append(...ASSISTANT_MODELS.map(({ id, label }) => new Option(label, id)));
 
 function describeModel(modelId) {
-  const known = modelProfiles.find((entry) => modelId.startsWith(entry.match));
+  const known = ASSISTANT_MODELS.find((entry) => modelId.startsWith(entry.id));
   const provider = known?.provider ?? modelId.split("/")[0];
   return {
     provider,
@@ -1437,6 +1435,7 @@ async function fetchAiAnswer(question, matches, onDelta = () => {}) {
       length: readAssistantChoice("length", "concise"),
       model: document.querySelector("#assistant-model").value,
       stream: true,
+      web: document.querySelector("#assistant-web")?.checked === true,
       history: conversationHistory,
       context: matches.map(({ item }) => ({ title: item.title, answer: item.answer, source: item.source.name })),
     }),
@@ -1450,6 +1449,7 @@ async function fetchAiAnswer(question, matches, onDelta = () => {}) {
   let answer = "";
   let model = "";
   let usage = null;
+  const annotations = [];
 
   const handleLine = (line) => {
     if (!line.startsWith("data:")) return;
@@ -1463,6 +1463,7 @@ async function fetchAiAnswer(question, matches, onDelta = () => {}) {
     }
     if (chunk.error) throw new Error("assistant-stream");
     model = chunk.model ?? model;
+    annotations.push(...(chunk.choices?.[0]?.delta?.annotations ?? chunk.choices?.[0]?.message?.annotations ?? []));
     const delta = chunk.choices?.[0]?.delta?.content;
     if (delta) {
       answer += delta;
@@ -1482,7 +1483,7 @@ async function fetchAiAnswer(question, matches, onDelta = () => {}) {
   buffer.split("\n").forEach(handleLine);
 
   if (!answer.trim()) throw new Error("assistant-empty");
-  return { answer: answer.trim(), model: model || "openrouter/auto", usage };
+  return { answer: answer.trim(), model: model || "openrouter/auto", usage, annotations };
 }
 
 let citationSources = [];
@@ -1637,8 +1638,18 @@ function buildSourceList(sources) {
   return list;
 }
 
+function createWebLink(url, text) {
+  const link = document.createElement("a");
+  link.className = "assistant-web-link";
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = text;
+  return link;
+}
+
 function appendInlineMarkdown(parent, text) {
-  const pattern = /\*\*([^*]+)\*\*|__([^_]+)__|`([^`]+)`|\*([^*\s][^*]*)\*|\[(\d{1,2})\]/g;
+  const pattern = /\*\*([^*]+)\*\*|__([^_]+)__|`([^`]+)`|\*([^*\s][^*]*)\*|\[(\d{1,2})\](?!\()|\[([^\]]+)\]\((https:\/\/[^\s()]*(?:\([^\s()]*\))?[^\s()]*)\)/g;
   let last = 0;
   let match;
   while ((match = pattern.exec(text))) {
@@ -1653,8 +1664,10 @@ function appendInlineMarkdown(parent, text) {
     } else if (match[4]) {
       node = document.createElement("em");
       node.textContent = match[4];
-    } else {
+    } else if (match[5]) {
       node = buildCitation(Number(match[5]));
+    } else {
+      node = createWebLink(match[7], match[6]);
     }
     parent.append(node);
     last = pattern.lastIndex;
@@ -1803,6 +1816,25 @@ function renderAiAnswer(result) {
     sourcesTitle.textContent = getLocalizedText("Sources");
     sourcesBlock.append(sourcesTitle, buildSourceList(result.sources));
     card.append(sourcesBlock);
+  }
+  const webSources = collectWebSources(result.answer, result.annotations);
+  if (webSources.length) {
+    const webBlock = document.createElement("section");
+    webBlock.className = "assistant-sources assistant-web-sources";
+    const webTitle = document.createElement("p");
+    webTitle.className = "assistant-sources-title";
+    webTitle.textContent = getLocalizedText("Pages Web consultées (non vérifiées par IAeVolution)");
+    const list = document.createElement("ul");
+    list.className = "assistant-source-list";
+    webSources.forEach(({ url, title }) => {
+      const item = document.createElement("li");
+      const host = document.createElement("span");
+      host.textContent = ` · ${sourceHost(url)} ↗`;
+      item.append(createWebLink(url, title), host);
+      list.append(item);
+    });
+    webBlock.append(webTitle, list);
+    card.append(webBlock);
   }
   card.append(meta, caveat);
   return card;

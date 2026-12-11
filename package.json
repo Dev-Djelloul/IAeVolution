@@ -18,6 +18,8 @@
     "preview": "vite preview --host 0.0.0.0",
     "start": "vite preview --host 0.0.0.0",
     "translations:extract": "node scripts/generate-translations.mjs --extract",
-    "translations:generate": "node scripts/generate-translations.mjs --translate"
+    "translations:generate": "node scripts/generate-translations.mjs --translate",
+    "models:check": "node scripts/check-models.mjs",
+    "test": "node --test"
   }
 }

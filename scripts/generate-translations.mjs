@@ -176,7 +176,7 @@ async function buildSourceCatalog() {
     extractHtml(await readFile(resolve(root, file), "utf8"), texts);
   }
 
-  for (const file of ["app.js", "reseaux-mondiaux.js"]) {
+  for (const file of ["app.js", "reseaux-mondiaux.js", "models.js"]) {
     const source = await readFile(resolve(root, file), "utf8");
     extractRelevantJavascript(source, texts);
     if (file === "reseaux-mondiaux.js") {

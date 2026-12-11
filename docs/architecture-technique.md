@@ -307,7 +307,7 @@ Les 10 dernières questions sont stockées côté navigateur (`localStorage`, cl
 
 ## Parcours visuels
 
-- `journeys.js` pilote les six parcours (`[data-journey]`) : onglets, étapes, lecture automatique de 4,5 s et écoute audio. Il reçoit de `app.js` les fonctions `speak` et `cancel`.
+- `journeys.js` pilote les sept parcours (`[data-journey]`) : onglets, étapes, lecture automatique de 4,5 s et écoute audio. Il reçoit de `app.js` les fonctions `speak` et `cancel`.
 - `journey-art.js` exporte `renderJourneyArt(journeyId, index)` : 30 illustrations SVG sans texte, donc sans traduction.
 - Écoute : `speakJourney` (`app.js`) traduit chaque partie de l'étape, choisit la voix locale préférée et enchaîne les étapes ; un jeton annule toute lecture périmée. Sans voix ou sans `speechSynthesis`, le bouton est masqué.
 - Limite connue : l'encadré d'étape reste dans l'ancienne langue après un changement de langue jusqu'au prochain clic.
@@ -319,3 +319,9 @@ Les 10 dernières questions sont stockées côté navigateur (`localStorage`, cl
 - Le CSS de focus des corridors repose sur `.network-map[data-focus]` ; les paquets de données sont des `<animateMotion>` dans `g.map-packets`.
 - Écoute : le texte est lu dans le DOM déjà traduit, avec `document.documentElement.lang` ; la voix suit la préférence `iaevolution:speech-voice`. Un jeton (`listenToken`) annule toute lecture périmée ; l'écoute s'arrête au changement de langue. Sans `speechSynthesis`, le bouton est masqué.
 - La page appelle `initializeTranslation()` : les nouveaux textes doivent être dans le HTML pour être extraits par `npm run translations:extract`.
+
+## Recherche Web de l'assistant (décembre 2026)
+
+Première version de l'étape 6, sur demande explicite du visiteur : `POST /api/assistant` accepte `web: true` et ajoute l'outil serveur `openrouter:web_search` (en bêta chez OpenRouter). L'interface réunit les annotations `url_citation` et les liens Markdown de la réponse (`web-sources.js`), car la documentation ne décrit pas les annotations dans le flux Chat Completions.
+
+Reste à faire avant une ouverture large : essai réel avec une clé (format des citations, coût par réponse, qualité), plafond de dépense dans le compte OpenRouter, limite de débit partagée entre instances.

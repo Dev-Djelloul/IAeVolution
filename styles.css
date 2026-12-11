@@ -1852,6 +1852,10 @@ a.assistant-cite:hover, a.assistant-cite:focus-visible { background: #8fd0ff; co
 .assistant-voice-options { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(143, 208, 255, 0.15); }
 .assistant-voice-options .assistant-voice-picker { margin-top: 0; }
 .assistant-voice-panel .assistant-voice-status:empty { display: none; }
+.assistant-web { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 14px; }
+.assistant-web-help { flex: 1 1 320px; margin: 0; color: #9fb0bd; font-size: 0.76rem; line-height: 1.55; }
+.assistant-web-link { color: #8fd0ff; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.assistant-web-sources { border-left: 3px solid #f2c46d; padding-left: 12px; }
 .assistant-privacy { margin-top: 12px; color: #9fb0bd; font-size: 0.8rem; }
 .assistant-privacy summary { cursor: pointer; font-weight: 600; }
 .assistant-privacy summary:focus-visible { outline: 2px solid #8fd0ff; outline-offset: 3px; }

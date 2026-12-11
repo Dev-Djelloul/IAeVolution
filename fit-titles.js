@@ -19,7 +19,11 @@ window.addEventListener("resize", fitAllTitles);
 document.fonts?.ready.then(fitAllTitles);
 const fitObserver = new MutationObserver((records) => {
   fitObserver.disconnect();
-  records.forEach((record) => fitTitle(record.target.closest?.("h1, h2") || record.target.parentElement.closest("h1, h2")));
+  records.forEach((record) => {
+    // Un nœud de texte remplacé entre-temps n'a plus de parent : rien à ajuster pour lui.
+    const title = record.target.closest?.("h1, h2") ?? record.target.parentElement?.closest("h1, h2");
+    if (title) fitTitle(title);
+  });
   fitTitles.forEach((title) => fitObserver.observe(title, { childList: true, characterData: true, subtree: true }));
 });
 fitTitles.forEach((title) => fitObserver.observe(title, { childList: true, characterData: true, subtree: true }));
