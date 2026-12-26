@@ -133,7 +133,8 @@
   "Votre texte": "Your text",
   "Copier avec les sources": "Copy with sources",
   "Télécharger (.md)": "Download (.md)",
-  "Coût estimé": "Estimated cost"
+  "Coût estimé": "Estimated cost",
+  "Menu": "Menu"
  },
  "es": {
   "2 août 2026": "2 de agosto de 2026",
@@ -269,7 +270,8 @@
   "Votre texte": "Su texto",
   "Copier avec les sources": "Copiar con las fuentes",
   "Télécharger (.md)": "Descargar (.md)",
-  "Coût estimé": "Coste estimado"
+  "Coût estimé": "Coste estimado",
+  "Menu": "Menú"
  },
  "nl": {
   "2 août 2026": "2 augustus 2026",
@@ -405,7 +407,8 @@
   "Votre texte": "Uw tekst",
   "Copier avec les sources": "Kopiëren met bronnen",
   "Télécharger (.md)": "Downloaden (.md)",
-  "Coût estimé": "Geschatte kosten"
+  "Coût estimé": "Geschatte kosten",
+  "Menu": "Menu"
  },
  "de": {
   "2 août 2026": "2. August 2026",
@@ -541,7 +544,8 @@
   "Votre texte": "Ihr Text",
   "Copier avec les sources": "Mit Quellen kopieren",
   "Télécharger (.md)": "Herunterladen (.md)",
-  "Coût estimé": "Geschätzte Kosten"
+  "Coût estimé": "Geschätzte Kosten",
+  "Menu": "Menü"
  },
  "zh-CN": {
   "2 août 2026": "2026年8月2日",
@@ -677,7 +681,8 @@
   "Votre texte": "您的文字",
   "Copier avec les sources": "连同来源复制",
   "Télécharger (.md)": "下载 (.md)",
-  "Coût estimé": "预计费用"
+  "Coût estimé": "预计费用",
+  "Menu": "菜单"
  },
  "pt": {
   "2 août 2026": "2 de agosto de 2026",
@@ -813,7 +818,8 @@
   "Votre texte": "O seu texto",
   "Copier avec les sources": "Copiar com as fontes",
   "Télécharger (.md)": "Transferir (.md)",
-  "Coût estimé": "Custo estimado"
+  "Coût estimé": "Custo estimado",
+  "Menu": "Menu"
  },
  "ar": {
   "2 août 2026": "2 أغسطس 2026",
@@ -949,7 +955,8 @@
   "Votre texte": "نصّك",
   "Copier avec les sources": "انسخ مع المصادر",
   "Télécharger (.md)": "تنزيل (.md)",
-  "Coût estimé": "التكلفة المقدّرة"
+  "Coût estimé": "التكلفة المقدّرة",
+  "Menu": "القائمة"
  },
  "hi": {
   "2 août 2026": "2 अगस्त 2026",
@@ -1085,7 +1092,8 @@
   "Votre texte": "आपका पाठ",
   "Copier avec les sources": "स्रोतों सहित कॉपी करें",
   "Télécharger (.md)": "डाउनलोड (.md)",
-  "Coût estimé": "अनुमानित लागत"
+  "Coût estimé": "अनुमानित लागत",
+  "Menu": "मेनू"
  },
  "ja": {
   "2 août 2026": "2026年8月2日",
@@ -1221,7 +1229,8 @@
   "Votre texte": "あなたの文章",
   "Copier avec les sources": "出典付きでコピー",
   "Télécharger (.md)": "ダウンロード (.md)",
-  "Coût estimé": "概算費用"
+  "Coût estimé": "概算費用",
+  "Menu": "メニュー"
  },
  "ru": {
   "2 août 2026": "2 августа 2026 г.",
@@ -1357,7 +1366,8 @@
   "Votre texte": "Ваш текст",
   "Copier avec les sources": "Копировать с источниками",
   "Télécharger (.md)": "Скачать (.md)",
-  "Coût estimé": "Оценка стоимости"
+  "Coût estimé": "Оценка стоимости",
+  "Menu": "Меню"
  },
  "it": {
   "2 août 2026": "2 agosto 2026",
@@ -1493,6 +1503,7 @@
   "Votre texte": "Il vostro testo",
   "Copier avec les sources": "Copia con le fonti",
   "Télécharger (.md)": "Scarica (.md)",
-  "Coût estimé": "Costo stimato"
+  "Coût estimé": "Costo stimato",
+  "Menu": "Menu"
  }
 }
