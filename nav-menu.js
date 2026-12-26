@@ -14,7 +14,7 @@ export function initNavMenu() {
 
   toggle.addEventListener("click", () => setOpen(!isOpen()));
   nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setOpen(false);
+    if (event.target.closest("a, [data-search-open]")) setOpen(false);
   });
   document.addEventListener("click", (event) => {
     if (isOpen() && !header.contains(event.target)) setOpen(false);
@@ -22,5 +22,5 @@ export function initNavMenu() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && isOpen()) setOpen(false, { focusToggle: true });
   });
-  window.matchMedia("(max-width: 1100px)").addEventListener("change", () => setOpen(false));
+  window.matchMedia("(max-width: 1200px)").addEventListener("change", () => setOpen(false));
 }

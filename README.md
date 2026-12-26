@@ -52,7 +52,7 @@ tarification et le volume affiché, puis lancez explicitement :
 npm run translations:generate -- --confirm-cost
 ```
 
-Le résultat est enregistré dans `translation-catalog.generated.json` ; les traductions
+Le résultat est enregistré dans `translations/<langue>.json` (un fichier par langue, chargé seulement quand le visiteur choisit cette langue) ; les traductions
 éditoriales déjà présentes dans `translation.js` restent prioritaires. Ne placez jamais la
 clé dans le dépôt. Voir la [tarification Google Cloud Translation](https://cloud.google.com/products/translate/pricing).
 
@@ -166,3 +166,7 @@ Le logo remplace la marque de l'en-tête et du pied de page (`.brand-mark`, fond
 - Atelier « Tokens et coût » (`#atelier`) : estimation locale à partir du nombre de caractères et des tarifs de `models.js` ; rien n'est envoyé.
 - Quiz (`#quiz`) : cinq questions dont les explications renvoient aux dossiers.
 - Chaque réponse de l'assistant peut être copiée ou téléchargée en Markdown avec ses sources.
+- Recherche globale (`site-search.js`) : bouton loupe, `/` ou Ctrl+K (⌘K). Elle parcourt sections, parcours, glossaire, veille et sources, sans accent ni casse, dans la langue affichée ; l'index est reconstruit à chaque ouverture et rien n'est envoyé.
+- Flux RSS de la veille (`/veille.xml`) : généré au build à partir des entrées `.watch-item` de `index.html` (`scripts/build-feed.mjs`). Une entrée qui ne suit plus le gabarit fait échouer `npm test`.
+- Les catalogues de traduction générés sont dans `translations/<langue>.json` et ne sont téléchargés qu'à la demande : environ 60 Ko compressés par langue, au lieu de 740 Ko pour tous les visiteurs.
+- Sous 1200 px, un bouton « Menu » remplace la barre de liens (voir `nav-menu.js`).

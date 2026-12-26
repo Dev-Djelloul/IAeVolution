@@ -7,6 +7,7 @@ import { collectWebSources } from "./web-sources.js";
 import { buildAnswerMarkdown } from "./export-answer.js";
 import { initFeatures } from "./features.js";
 import { initNavMenu } from "./nav-menu.js";
+import { initSiteSearch } from "./site-search.js";
 import {
   formatLocalizedText,
   getLocalizedText,
@@ -2451,4 +2452,5 @@ initJourneys({ speak: speakJourney, cancel: cancelJourneySpeech });
 initializeTranslation();
 initFeatures();
 initNavMenu();
+initSiteSearch();
 initFitTitles();

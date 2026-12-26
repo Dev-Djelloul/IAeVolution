@@ -1,10 +1,11 @@
-import { readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const sourcePath = resolve(root, "translation-source.json");
-const catalogPath = resolve(root, "translation-catalog.generated.json");
+const catalogDirectory = resolve(root, "translations");
+const catalogFile = (language) => resolve(catalogDirectory, `${language}.json`);
 const languages = ["en", "es", "nl", "de", "zh-CN", "pt", "ar", "hi", "ja", "ru", "it"];
 const humanText = /\p{L}{2}/u;
 const voidElements = new Set([
@@ -176,7 +177,7 @@ async function buildSourceCatalog() {
     extractHtml(await readFile(resolve(root, file), "utf8"), texts);
   }
 
-  for (const file of ["app.js", "reseaux-mondiaux.js", "models.js", "export-answer.js"]) {
+  for (const file of ["app.js", "reseaux-mondiaux.js", "models.js", "export-answer.js", "site-search.js"]) {
     const source = await readFile(resolve(root, file), "utf8");
     extractRelevantJavascript(source, texts);
     if (file === "reseaux-mondiaux.js") {
@@ -279,12 +280,15 @@ async function generateTranslations(texts) {
   const apiKey = process.env.GOOGLE_TRANSLATE_API_KEY;
   if (!apiKey) throw new Error("Set GOOGLE_TRANSLATE_API_KEY in your local environment; do not commit or share the key.");
 
-  let catalog;
-  try {
-    catalog = JSON.parse(await readFile(catalogPath, "utf8"));
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-    catalog = {};
+  await mkdir(catalogDirectory, { recursive: true });
+  const catalog = {};
+  for (const target of languages) {
+    try {
+      catalog[target] = JSON.parse(await readFile(catalogFile(target), "utf8"));
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+      catalog[target] = {};
+    }
   }
 
   for (const target of languages) {
@@ -296,7 +300,7 @@ async function generateTranslations(texts) {
       batch.forEach((text, itemIndex) => {
         catalog[target][text] = translations[itemIndex];
       });
-      await writeJsonAtomically(catalogPath, catalog);
+      await writeJsonAtomically(catalogFile(target), catalog[target]);
       console.log(`${target}: saved batch ${index + 1}/${batches.length}`);
     }
   }

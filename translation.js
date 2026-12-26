@@ -1,4 +1,18 @@
-import generatedCatalog from "./translation-catalog.generated.json";
+// Les catalogues générés (un fichier par langue) ne sont téléchargés que lorsqu'une langue les demande.
+const catalogLoaders = import.meta.glob("./translations/*.json", { import: "default" });
+const generatedCatalog = {};
+const catalogRequests = {};
+
+function loadCatalog(language) {
+  if (language === "fr" || generatedCatalog[language]) return Promise.resolve();
+  const loader = catalogLoaders[`./translations/${language}.json`];
+  if (!loader) return Promise.resolve();
+  catalogRequests[language] ??= loader()
+    .then((entries) => { generatedCatalog[language] = entries; })
+    // Sans réseau, les traductions éditoriales restent disponibles ; un nouvel essai reste possible.
+    .catch(() => { delete catalogRequests[language]; });
+  return catalogRequests[language];
+}
 // Traductions rédigées à la main pour les ajouts récents ; elles priment sur le catalogue généré.
 import editorialUpdates from "./translation-updates.json";
 
@@ -16,6 +30,19 @@ const languages = {
   ru: { name: "Русский", direction: "ltr" },
   it: { name: "Italiano", direction: "ltr" },
 };
+
+function readSavedLocale() {
+  try {
+    const saved = localStorage.getItem("iaevolution:locale");
+    if (saved && saved in languages) return saved;
+  } catch {
+    // Le français reste la langue par défaut quand le stockage du navigateur est indisponible.
+  }
+  return "fr";
+}
+
+// Le téléchargement de la langue mémorisée démarre sans attendre le reste de la page.
+loadCatalog(readSavedLocale());
 
 const dictionaries = {
   fr: {},
@@ -2184,8 +2211,14 @@ function scan(root, includeRoot = false) {
   }
 }
 
-function setLanguage(nextLocale) {
+let languageRequest = 0;
+
+async function setLanguage(nextLocale) {
   if (!languages[nextLocale]) return;
+  const request = ++languageRequest;
+  await loadCatalog(nextLocale);
+  // Un changement de langue plus récent l'emporte.
+  if (request !== languageRequest) return;
   locale = nextLocale;
   document.documentElement.lang = nextLocale;
   document.documentElement.dir = languages[nextLocale].direction;
@@ -2216,16 +2249,17 @@ export function getLocalizedText(text, target = locale) {
   return lookup(text, target);
 }
 
-export function translateText(text, target = locale, source = "fr") {
+export async function translateText(text, target = locale, source = "fr") {
+  await loadCatalog(target);
   if (source === "fr") {
-    return Promise.resolve(getLocalizedText(text, target));
+    return getLocalizedText(text, target);
   }
   const reverseDictionary = Object.fromEntries(
     Object.entries({ ...generatedCatalog[target], ...dictionaries[target] })
       .map(([original, translated]) => [translated, original]),
   );
   const localTranslation = reverseDictionary[text];
-  return Promise.resolve(localTranslation || text);
+  return localTranslation || text;
 }
 
 export function initializeTranslation() {
@@ -2254,15 +2288,22 @@ export function initializeTranslation() {
   });
   languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
 
-  let savedLocale = "fr";
-  try {
-    if (languages[localStorage.getItem("iaevolution:locale")]) savedLocale = localStorage.getItem("iaevolution:locale");
-  } catch {
-    // French remains the default when browser storage is unavailable.
-  }
-  locale = savedLocale;
+  const savedLocale = readSavedLocale();
   languageSelect.value = savedLocale;
-  document.documentElement.lang = savedLocale;
-  document.documentElement.dir = languages[savedLocale].direction;
-  scan(document.body, true);
+  const apply = () => {
+    locale = savedLocale;
+    document.documentElement.lang = savedLocale;
+    document.documentElement.dir = languages[savedLocale].direction;
+    scan(document.body, true);
+  };
+  if (savedLocale === "fr" || generatedCatalog[savedLocale]) {
+    apply();
+    return;
+  }
+  const request = ++languageRequest;
+  loadCatalog(savedLocale).then(() => {
+    if (request !== languageRequest) return;
+    apply();
+    document.dispatchEvent(new CustomEvent("iaevolution:languagechange", { detail: { locale: savedLocale } }));
+  });
 }
