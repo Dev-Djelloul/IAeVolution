@@ -1880,7 +1880,7 @@ a.assistant-cite:hover, a.assistant-cite:focus-visible { background: #8fd0ff; co
 
 .fit-title { display: block; min-width: 0; max-width: 100% !important; white-space: nowrap; overflow: hidden; }
 .fit-title br { display: none; }
-.dossier-heading > div { min-width: 0; flex: 1 1 auto; }
+.dossier-heading > div { min-width: 0; max-width: 100%; flex: 1 1 auto; }
 .dossier-version { flex: none; }
 
 .site-header { position: sticky; top: 0; z-index: 60; background: rgba(14, 21, 29, 0.94); backdrop-filter: blur(10px); }
@@ -2126,3 +2126,49 @@ html { scroll-padding-top: 92px; }
 @media (max-width: 900px) {
   .footer-signature { justify-content: flex-start; }
 }
+
+/* Sur petit écran, les titres passent à la ligne au lieu d'élargir la page (iPhone 12 : 390 px). */
+@media (max-width: 720px) {
+  .fit-title { white-space: normal; overflow: visible; overflow-wrap: break-word; }
+}
+
+/* En-tête mobile : un bouton « Menu » ouvre la liste des liens, tous visibles d'un coup. */
+.nav-toggle, .nav-link-mobile { display: none; }
+@media (max-width: 1100px) {
+  .site-header { justify-content: flex-start; }
+  .header-link { display: none; }
+  .language-control { margin-inline-start: auto; }
+  .brand, .language-control { flex: none; }
+  .nav-toggle {
+    display: inline-flex; width: 44px; height: 44px; flex: none; align-items: center; justify-content: center;
+    padding: 0; border: 1px solid #34434e; border-radius: 10px; background: #17212b; color: var(--text); cursor: pointer;
+  }
+  .nav-toggle:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+  .nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after {
+    display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; content: "";
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .nav-toggle-bars { position: relative; }
+  .nav-toggle-bars::before, .nav-toggle-bars::after { position: absolute; left: 0; }
+  .nav-toggle-bars::before { top: -6px; }
+  .nav-toggle-bars::after { top: 6px; }
+  .menu-open .nav-toggle-bars { background: transparent; }
+  .menu-open .nav-toggle-bars::before { transform: translateY(6px) rotate(45deg); }
+  .menu-open .nav-toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
+  .main-nav {
+    position: absolute; top: 100%; right: 0; left: 0; display: none; height: auto; max-height: 80vh;
+    flex: none; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 12px 10px; overflow-y: auto;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); background: #0e151d; box-shadow: 0 18px 30px rgba(0, 0, 0, 0.4);
+  }
+  .menu-open .main-nav { display: flex; }
+  .nav-link, .main-nav .nav-link[href="#sources"], .nav-link-mobile { display: flex; min-height: 48px; height: auto; padding: 0 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 1rem; }
+  .nav-link.is-active::after { top: 12px; right: auto; bottom: 12px; left: -8px; width: 3px; height: auto; border-radius: 2px; }
+  .networks-page .main-nav .nav-link[href="index.html#explorer"] { display: flex; }
+  .networks-page .main-nav { border-bottom-color: rgba(25, 54, 78, 0.14); background: #f5f7f7; box-shadow: 0 18px 30px rgba(25, 54, 78, 0.16); }
+  .networks-page .nav-link { border-bottom-color: rgba(25, 54, 78, 0.08); }
+  .networks-page .nav-toggle { border-color: #c8d7de; background: #f9fbfc; color: #193c58; }
+}
+
+/* Mots longs (allemand, russe…) : les cartes restent dans leur colonne. */
+.factor-card, .region-card, .topic-card, .topic-detail-card, .process-card, .source-card, .compass-route { min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 380px) { .factor-grid { grid-template-columns: 1fr; } }

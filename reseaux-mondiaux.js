@@ -1,5 +1,6 @@
 import { initFitTitles } from "./fit-titles.js";
 import { initializeTranslation } from "./translation.js";
+import { initNavMenu } from "./nav-menu.js";
 const map = document.querySelector(".network-map");
 const mapModeButtons = [...document.querySelectorAll("[data-map-mode]")];
 const mapCaption = document.querySelector("#network-map-caption");
@@ -22,6 +23,7 @@ mapModeButtons.forEach((button) => {
   });
 });
 initFitTitles();
+initNavMenu();
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 

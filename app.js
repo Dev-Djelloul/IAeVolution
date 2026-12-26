@@ -6,6 +6,7 @@ import { ASSISTANT_MODELS } from "./models.js";
 import { collectWebSources } from "./web-sources.js";
 import { buildAnswerMarkdown } from "./export-answer.js";
 import { initFeatures } from "./features.js";
+import { initNavMenu } from "./nav-menu.js";
 import {
   formatLocalizedText,
   getLocalizedText,
@@ -2449,4 +2450,5 @@ renderTopics();
 initJourneys({ speak: speakJourney, cancel: cancelJourneySpeech });
 initializeTranslation();
 initFeatures();
+initNavMenu();
 initFitTitles();
