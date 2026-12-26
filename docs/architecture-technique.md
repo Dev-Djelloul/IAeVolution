@@ -104,7 +104,7 @@ ou un service vocal nécessitant un secret depuis le navigateur.
 - Le sélecteur propose douze langues : français, anglais, espagnol, néerlandais, allemand,
   chinois simplifié, portugais, arabe, hindi, japonais, russe et italien. Les traductions
   éditoriales restent dans `translation.js` et les traductions générées sont intégrées dans
-  `translation-catalog.generated.json`. Les traductions éditoriales priment ; les textes
+  `translations/<langue>.json` (chargés à la demande). Les traductions éditoriales priment ; les textes
   sans entrée correspondante demeurent en français.
 - `npm run translations:extract` rassemble les textes HTML, les chaînes des vues dynamiques
   et le catalogue de sources, puis affiche le volume estimé. La génération vers les onze
@@ -325,3 +325,9 @@ Les 10 dernières questions sont stockées côté navigateur (`localStorage`, cl
 Première version de l'étape 6, sur demande explicite du visiteur : `POST /api/assistant` accepte `web: true` et ajoute l'outil serveur `openrouter:web_search` (en bêta chez OpenRouter). L'interface réunit les annotations `url_citation` et les liens Markdown de la réponse (`web-sources.js`), car la documentation ne décrit pas les annotations dans le flux Chat Completions. Un essai en production le 11 décembre 2026 confirme que les annotations arrivent dans `choices[0].delta.annotations` (une recherche, environ 0,008 $ avec Claude Haiku 5.5).
 
 Reste à faire avant une ouverture large : évaluer la qualité et le coût sur davantage de questions et de modèles, plafond de dépense dans le compte OpenRouter, limite de débit partagée entre instances.
+
+## Performance et navigation (décembre 2026)
+
+- **Traductions à la demande.** `translation.js` charge `translations/<langue>.json` par `import.meta.glob` seulement pour la langue choisie ; la langue mémorisée est demandée dès l'évaluation du module. Un changement de langue plus récent annule l'application d'un chargement plus ancien. Hors ligne, les traductions éditoriales de `translation.js` restent disponibles. Mesure au build du 26 décembre 2026 : le lot de traductions passe de 2 249 Ko (743 Ko compressés) à 392 Ko (97 Ko), plus 55 à 71 Ko compressés pour la langue active.
+- **Recherche globale.** `site-search-core.js` (pur, testé) classe les résultats : mots entiers au début d'un mot du titre, puis dans le titre, puis dans le texte ; tous les mots doivent être présents. `site-search.js` collecte le contenu du DOM à l'ouverture et révèle la cible (filtre de la veille, glossaire, onglet de parcours, recherche de sources). La boîte est un `<dialog>` natif (iOS Safari 15.4 ou plus).
+- **Flux RSS.** Les dates imprécises (« septembre 2026 », « 2026 ») sont placées au premier jour de la période, à midi UTC, pour le tri ; la date lisible figure en tête de la description.
