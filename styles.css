@@ -2112,10 +2112,17 @@ html { scroll-padding-top: 92px; }
   box-shadow: 0 0 0 1px #d7b274, 0 0 1.3333em rgba(177,108,255,0.55);
 }
 
-/* Pied de page : laisse la place au bouton « Haut » fixé en bas à droite. */
-.site-footer .signature,
-.network-footer .signature { margin-right: 5.5rem; }
+/* Pied de page sur deux lignes : liens et marque, puis la signature, centrée
+   pour rester à l'écart du bouton « Haut » fixé en bas à droite. */
+.site-footer,
+.network-footer { flex-wrap: wrap; row-gap: 14px; }
+.footer-signature {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
 @media (max-width: 900px) {
-  .site-footer .signature,
-  .network-footer .signature { margin-right: 0; }
+  .footer-signature { justify-content: flex-start; }
 }
