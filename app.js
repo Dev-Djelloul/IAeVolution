@@ -8,6 +8,7 @@ import { buildAnswerMarkdown } from "./export-answer.js";
 import { initFeatures } from "./features.js";
 import { initNavMenu } from "./nav-menu.js";
 import { initSiteSearch } from "./site-search.js";
+import { initFeedCopy } from "./feed-copy.js";
 import {
   formatLocalizedText,
   getLocalizedText,
@@ -2453,4 +2454,5 @@ initializeTranslation();
 initFeatures();
 initNavMenu();
 initSiteSearch();
+initFeedCopy();
 initFitTitles();
