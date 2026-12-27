@@ -2198,7 +2198,8 @@ html { scroll-padding-top: 92px; }
 .search-result-kind { color: var(--lime); font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .search-result-text { color: #9fb0bd; font-size: 0.8rem; line-height: 1.45; }
 .search-target { outline: 3px solid var(--lime); outline-offset: 6px; border-radius: 6px; transition: outline-color 0.4s; }
-.watch-feed { margin: 0 0 8px; }
-.watch-feed .inline-source { display: inline-flex; min-height: 44px; align-items: center; padding: 0 16px; border-radius: 3px; background: var(--lime); color: #13191b; font-size: 0.89125rem; font-weight: 700; text-decoration: none; }
-.watch-feed .inline-source:hover { background: #bfe3d7; text-decoration: none; }
+.watch-feed { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 0 0 8px; }
+.feed-copy { display: inline-flex; min-height: 44px; align-items: center; padding: 0 16px; border: 0; border-radius: 3px; background: var(--lime); color: #13191b; font: inherit; font-size: 0.89125rem; font-weight: 700; cursor: pointer; }
+.feed-copy:hover { background: #bfe3d7; }
+.feed-status { min-height: 1em; color: var(--lime); font-size: 0.81375rem; }
 @media (max-width: 1200px) { .search-open { display: none; } }

@@ -150,7 +150,11 @@
   "Section": "Section",
   "Parcours": "Journey",
   "Page": "Page",
-  "Veille": "News watch"
+  "Veille": "News watch",
+  "Copier le lien du flux RSS": "Copy the RSS feed link",
+  "Lien copié": "Link copied",
+  "Copie impossible : ouvre le flux puis copie son adresse": "Copy failed: open the feed and copy its address",
+  "Voir le flux": "View the feed"
  },
  "es": {
   "2 août 2026": "2 de agosto de 2026",
@@ -303,7 +307,11 @@
   "Section": "Sección",
   "Parcours": "Recorrido",
   "Page": "Página",
-  "Veille": "Seguimiento"
+  "Veille": "Seguimiento",
+  "Copier le lien du flux RSS": "Copiar el enlace del feed RSS",
+  "Lien copié": "Enlace copiado",
+  "Copie impossible : ouvre le flux puis copie son adresse": "No se pudo copiar: abre el feed y copia su dirección",
+  "Voir le flux": "Ver el feed"
  },
  "nl": {
   "2 août 2026": "2 augustus 2026",
@@ -456,7 +464,11 @@
   "Section": "Sectie",
   "Parcours": "Traject",
   "Page": "Pagina",
-  "Veille": "Nieuwsmonitor"
+  "Veille": "Nieuwsmonitor",
+  "Copier le lien du flux RSS": "Kopieer de RSS-feedlink",
+  "Lien copié": "Link gekopieerd",
+  "Copie impossible : ouvre le flux puis copie son adresse": "Kopiëren mislukt: open de feed en kopieer het adres",
+  "Voir le flux": "Feed bekijken"
  },
  "de": {
   "2 août 2026": "2. August 2026",
@@ -609,7 +621,11 @@
   "Section": "Abschnitt",
   "Parcours": "Weg",
   "Page": "Seite",
-  "Veille": "Monitoring"
+  "Veille": "Monitoring",
+  "Copier le lien du flux RSS": "RSS-Feed-Link kopieren",
+  "Lien copié": "Link kopiert",
+  "Copie impossible : ouvre le flux puis copie son adresse": "Kopieren fehlgeschlagen: Feed öffnen und Adresse kopieren",
+  "Voir le flux": "Feed ansehen"
  },
  "zh-CN": {
   "2 août 2026": "2026年8月2日",
@@ -762,7 +778,11 @@
   "Section": "栏目",
   "Parcours": "路径",
   "Page": "页面",
-  "Veille": "动态追踪"
+  "Veille": "动态追踪",
+  "Copier le lien du flux RSS": "复制 RSS 订阅链接",
+  "Lien copié": "链接已复制",
+  "Copie impossible : ouvre le flux puis copie son adresse": "复制失败：请打开订阅源并复制其地址",
+  "Voir le flux": "查看订阅源"
  },
  "pt": {
   "2 août 2026": "2 de agosto de 2026",
@@ -915,7 +935,11 @@
   "Section": "Secção",
   "Parcours": "Percurso",
   "Page": "Página",
-  "Veille": "Monitorização"
+  "Veille": "Monitorização",
+  "Copier le lien du flux RSS": "Copiar o link do feed RSS",
+  "Lien copié": "Link copiado",
+  "Copie impossible : ouvre le flux puis copie son adresse": "Não foi possível copiar: abra o feed e copie o endereço",
+  "Voir le flux": "Ver o feed"
  },
  "ar": {
   "2 août 2026": "2 أغسطس 2026",
@@ -1068,7 +1092,11 @@
   "Section": "قسم",
   "Parcours": "مسار",
   "Page": "صفحة",
-  "Veille": "الرصد"
+  "Veille": "الرصد",
+  "Copier le lien du flux RSS": "نسخ رابط خلاصة RSS",
+  "Lien copié": "تم نسخ الرابط",
+  "Copie impossible : ouvre le flux puis copie son adresse": "تعذّر النسخ: افتح الخلاصة وانسخ عنوانها",
+  "Voir le flux": "عرض الخلاصة"
  },
  "hi": {
   "2 août 2026": "2 अगस्त 2026",
@@ -1221,7 +1249,11 @@
   "Section": "अनुभाग",
   "Parcours": "यात्रा",
   "Page": "पृष्ठ",
-  "Veille": "निगरानी"
+  "Veille": "निगरानी",
+  "Copier le lien du flux RSS": "RSS फ़ीड लिंक कॉपी करें",
+  "Lien copié": "लिंक कॉपी हो गया",
+  "Copie impossible : ouvre le flux puis copie son adresse": "कॉपी नहीं हो सका: फ़ीड खोलें और उसका पता कॉपी करें",
+  "Voir le flux": "फ़ीड देखें"
  },
  "ja": {
   "2 août 2026": "2026年8月2日",
@@ -1374,7 +1406,11 @@
   "Section": "セクション",
   "Parcours": "道のり",
   "Page": "ページ",
-  "Veille": "動向ウォッチ"
+  "Veille": "動向ウォッチ",
+  "Copier le lien du flux RSS": "RSSフィードのリンクをコピー",
+  "Lien copié": "リンクをコピーしました",
+  "Copie impossible : ouvre le flux puis copie son adresse": "コピーできませんでした。フィードを開いてアドレスをコピーしてください",
+  "Voir le flux": "フィードを表示"
  },
  "ru": {
   "2 août 2026": "2 августа 2026 г.",
@@ -1527,7 +1563,11 @@
   "Section": "Раздел",
   "Parcours": "Маршрут",
   "Page": "Страница",
-  "Veille": "Мониторинг"
+  "Veille": "Мониторинг",
+  "Copier le lien du flux RSS": "Скопировать ссылку на RSS-ленту",
+  "Lien copié": "Ссылка скопирована",
+  "Copie impossible : ouvre le flux puis copie son adresse": "Не удалось скопировать: откройте ленту и скопируйте её адрес",
+  "Voir le flux": "Открыть ленту"
  },
  "it": {
   "2 août 2026": "2 agosto 2026",
@@ -1680,6 +1720,10 @@
   "Section": "Sezione",
   "Parcours": "Percorso",
   "Page": "Pagina",
-  "Veille": "Monitoraggio"
+  "Veille": "Monitoraggio",
+  "Copier le lien du flux RSS": "Copia il link del feed RSS",
+  "Lien copié": "Link copiato",
+  "Copie impossible : ouvre le flux puis copie son adresse": "Copia non riuscita: apri il feed e copia il suo indirizzo",
+  "Voir le flux": "Vedi il feed"
  }
 }
