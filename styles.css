@@ -2199,4 +2199,6 @@ html { scroll-padding-top: 92px; }
 .search-result-text { color: #9fb0bd; font-size: 0.8rem; line-height: 1.45; }
 .search-target { outline: 3px solid var(--lime); outline-offset: 6px; border-radius: 6px; transition: outline-color 0.4s; }
 .watch-feed { margin: 0 0 8px; }
+.watch-feed .inline-source { display: inline-flex; min-height: 44px; align-items: center; padding: 0 16px; border-radius: 3px; background: var(--lime); color: #13191b; font-size: 0.89125rem; font-weight: 700; text-decoration: none; }
+.watch-feed .inline-source:hover { background: #bfe3d7; text-decoration: none; }
 @media (max-width: 1200px) { .search-open { display: none; } }
