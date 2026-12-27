@@ -21,3 +21,11 @@ test("la page affiche le bouton de copie et le lien vers le flux", async () => {
   assert.match(html, /<a class="inline-source" href="\/veille\.xml">Voir le flux/);
   assert.match(html, /class="feed-status" role="status" aria-live="polite"/);
 });
+
+test("le flux déclare le logo, avec des images qui existent", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const feed = buildFeed(html, options);
+  const icons = [...feed.matchAll(/<(?:url|webfeeds:icon)>https:\/\/example\.test\/([^?<]+)/g)].map(([, file]) => file);
+  assert.deepEqual(icons, ["favicon-96.png", "icon-192.png"]);
+  for (const file of icons) await readFile(new URL(`../public/${file}`, import.meta.url));
+});

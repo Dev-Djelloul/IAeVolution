@@ -49,12 +49,20 @@ export function buildFeed(html, { siteUrl, title, description }) {
     </item>`);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/veille.xsl"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:webfeeds="http://webfeeds.org/rss/1.0">
   <channel>
     <title>${escapeXml(title)}</title>
     <link>${escapeXml(`${siteUrl}/#veille`)}</link>
     <description>${escapeXml(description)}</description>
     <language>fr</language>
+    <image>
+      <url>${escapeXml(`${siteUrl}/favicon-96.png?v=2`)}</url>
+      <title>${escapeXml(title)}</title>
+      <link>${escapeXml(`${siteUrl}/#veille`)}</link>
+      <width>96</width>
+      <height>96</height>
+    </image>
+    <webfeeds:icon>${escapeXml(`${siteUrl}/icon-192.png?v=2`)}</webfeeds:icon>
     <lastBuildDate>${newest.toUTCString()}</lastBuildDate>
     <atom:link href="${escapeXml(`${siteUrl}/veille.xml`)}" rel="self" type="application/rss+xml"/>
 ${entries.join("\n")}
