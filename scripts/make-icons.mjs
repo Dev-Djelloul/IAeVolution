@@ -5,9 +5,15 @@ import sharp from "sharp";
 const svg = await readFile("public/favicon.svg", "utf8");
 // iOS et l'écran d'accueil arrondissent eux-mêmes les coins : fond plein pour l'icône Apple.
 const square = svg.replace('rx="22" ', "");
+// Icône « maskable » (Android, Chrome) : fond plein et dessin réduit pour rester dans la zone de sécurité.
+const maskable = square
+  .replace('<g transform="translate(-2 -2)">', '<g transform="translate(48 48) scale(0.9) translate(-50 -50)">');
 const png = (source, size) => sharp(Buffer.from(source), { density: 600 }).resize(size, size).png().toBuffer();
 
 await writeFile("public/favicon-48.png", await png(svg, 48));
+await writeFile("public/favicon-96.png", await png(svg, 96));
+await writeFile("public/icon-maskable-192.png", await png(maskable, 192));
+await writeFile("public/icon-maskable-512.png", await png(maskable, 512));
 await writeFile("public/apple-touch-icon.png", await png(square, 180));
 await writeFile("public/icon-192.png", await png(svg, 192));
 await writeFile("public/icon-512.png", await png(svg, 512));
