@@ -152,9 +152,11 @@ Une prochaine étape pourra concevoir la collecte, la validation et l'historique
 
 ## Logo et favicon
 
-Le logo (`public/favicon.svg`) reprend la marque du site : tuile sombre, anneau teal, arc lime et trois barres ascendantes. Le dossier `public/` est copié à la racine de `dist` : `favicon.svg`, `favicon.ico` (16/32/48), `favicon-48.png` (multiple de 48 px, recommandé par Google), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` et `site.webmanifest`. Les balises `<link>` sont dans le `<head>` des deux pages.
+Le logo (`public/favicon.svg`) est le « e » d'IAeVolution, dont le tracé repart vers un nouveau point, sur une tuile au dégradé menthe et citron vert. Après une modification, `node scripts/make-icons.mjs` régénère les PNG et l'ICO, puis `node scripts/make-og-image.mjs` l'image de partage. Les liens d'icônes portent `?v=2` pour contourner le cache des navigateurs : augmentez ce numéro à chaque changement. Le dossier `public/` est copié à la racine de `dist` : `favicon.svg`, `favicon.ico` (16/32/48), `favicon-48.png` (multiple de 48 px, recommandé par Google), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` et `site.webmanifest`. Les balises `<link>` sont dans le `<head>` des deux pages.
 
-Le logo remplace la marque de l'en-tête et du pied de page (`.brand-mark`, fond CSS). `public/og-image.png` (1200×630, généré par `node scripts/make-og-image.mjs`) sert à l'aperçu de partage (balises Open Graph / Twitter), et `public/sitemap.xml` + `public/robots.txt` aident l'indexation Google.
+Les fichiers à télécharger sont dans `brand/` : la version en place (`logo-B`, fond clair) et sa variante sombre (`logo-A`), en SVG et en PNG de 512 et 1024 px.
+
+Le logo sert aussi de marque dans l'en-tête et du pied de page (`.brand-mark`, fond CSS). `public/og-image.png` (1200×630, généré par `node scripts/make-og-image.mjs`) sert à l'aperçu de partage (balises Open Graph / Twitter), et `public/sitemap.xml` + `public/robots.txt` aident l'indexation Google.
 
 ## Modèles, recherche Web et tests
 
@@ -169,4 +171,4 @@ Le logo remplace la marque de l'en-tête et du pied de page (`.brand-mark`, fond
 - Recherche globale (`site-search.js`) : bouton loupe, `/` ou Ctrl+K (⌘K). Elle parcourt sections, parcours, glossaire, veille et sources, sans accent ni casse, dans la langue affichée ; l'index est reconstruit à chaque ouverture et rien n'est envoyé.
 - Flux RSS de la veille (`/veille.xml`) : généré au build à partir des entrées `.watch-item` de `index.html` (`scripts/build-feed.mjs`). Une entrée qui ne suit plus le gabarit fait échouer `npm test`.
 - Les catalogues de traduction générés sont dans `translations/<langue>.json` et ne sont téléchargés qu'à la demande : environ 60 Ko compressés par langue, au lieu de 740 Ko pour tous les visiteurs.
-- Sous 1200 px, un bouton « Menu » remplace la barre de liens (voir `nav-menu.js`).
+- En-tête (`nav-menu.js`) : à partir de 1024 px, quatre rubriques (Comprendre, Explorer, Outils, Actualité) ouvrent un panneau au survol, au clic ou au clavier. En dessous, un bouton « Menu » affiche les rubriques sur deux colonnes (tablette) ou repliables (téléphone). Le même en-tête est écrit dans les deux pages HTML.

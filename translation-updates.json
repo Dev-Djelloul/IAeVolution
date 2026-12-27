@@ -154,7 +154,17 @@
   "Copier le lien du flux RSS": "Copy the RSS feed link",
   "Lien copié": "Link copied",
   "Copie impossible : ouvre le flux puis copie son adresse": "Copy failed: open the feed and copy its address",
-  "Voir le flux": "View the feed"
+  "Voir le flux": "View the feed",
+  "Actualité": "News",
+  "Parcours guidé": "Guided path",
+  "Parcours visuels": "Visual journeys",
+  "Les sept dossiers": "The seven briefings",
+  "Les dossiers": "Briefings",
+  "Les repères chiffrés et leurs sources": "Key figures and their sources",
+  "Comparer selon vos critères": "Compare on your own criteria",
+  "Comprendre": "Understand",
+  "Sommaire": "Contents",
+  "Réseaux mondiaux": "Global networks"
  },
  "es": {
   "2 août 2026": "2 de agosto de 2026",
@@ -311,7 +321,17 @@
   "Copier le lien du flux RSS": "Copiar el enlace del feed RSS",
   "Lien copié": "Enlace copiado",
   "Copie impossible : ouvre le flux puis copie son adresse": "No se pudo copiar: abre el feed y copia su dirección",
-  "Voir le flux": "Ver el feed"
+  "Voir le flux": "Ver el feed",
+  "Actualité": "Actualidad",
+  "Parcours guidé": "Recorrido guiado",
+  "Parcours visuels": "Recorridos visuales",
+  "Les sept dossiers": "Los siete dossieres",
+  "Les dossiers": "Dossieres",
+  "Les repères chiffrés et leurs sources": "Cifras clave y sus fuentes",
+  "Comparer selon vos critères": "Comparar según sus criterios",
+  "Comprendre": "Comprender",
+  "Sommaire": "Índice",
+  "Réseaux mondiaux": "Redes mundiales"
  },
  "nl": {
   "2 août 2026": "2 augustus 2026",
@@ -468,7 +488,17 @@
   "Copier le lien du flux RSS": "Kopieer de RSS-feedlink",
   "Lien copié": "Link gekopieerd",
   "Copie impossible : ouvre le flux puis copie son adresse": "Kopiëren mislukt: open de feed en kopieer het adres",
-  "Voir le flux": "Feed bekijken"
+  "Voir le flux": "Feed bekijken",
+  "Actualité": "Actueel",
+  "Parcours guidé": "Begeleid traject",
+  "Parcours visuels": "Visuele trajecten",
+  "Les sept dossiers": "De zeven dossiers",
+  "Les dossiers": "Dossiers",
+  "Les repères chiffrés et leurs sources": "Kerncijfers en hun bronnen",
+  "Comparer selon vos critères": "Vergelijk op uw criteria",
+  "Comprendre": "Begrijpen",
+  "Sommaire": "Inhoud",
+  "Réseaux mondiaux": "Wereldwijde netwerken"
  },
  "de": {
   "2 août 2026": "2. August 2026",
@@ -625,7 +655,17 @@
   "Copier le lien du flux RSS": "RSS-Feed-Link kopieren",
   "Lien copié": "Link kopiert",
   "Copie impossible : ouvre le flux puis copie son adresse": "Kopieren fehlgeschlagen: Feed öffnen und Adresse kopieren",
-  "Voir le flux": "Feed ansehen"
+  "Voir le flux": "Feed ansehen",
+  "Actualité": "Aktuelles",
+  "Parcours guidé": "Geführter Lernpfad",
+  "Parcours visuels": "Visuelle Rundgänge",
+  "Les sept dossiers": "Die sieben Dossiers",
+  "Les dossiers": "Dossiers",
+  "Les repères chiffrés et leurs sources": "Kennzahlen und ihre Quellen",
+  "Comparer selon vos critères": "Nach eigenen Kriterien vergleichen",
+  "Comprendre": "Verstehen",
+  "Sommaire": "Inhalt",
+  "Réseaux mondiaux": "Globale Netzwerke"
  },
  "zh-CN": {
   "2 août 2026": "2026年8月2日",
@@ -782,7 +822,17 @@
   "Copier le lien du flux RSS": "复制 RSS 订阅链接",
   "Lien copié": "链接已复制",
   "Copie impossible : ouvre le flux puis copie son adresse": "复制失败：请打开订阅源并复制其地址",
-  "Voir le flux": "查看订阅源"
+  "Voir le flux": "查看订阅源",
+  "Actualité": "动态",
+  "Parcours guidé": "引导式学习",
+  "Parcours visuels": "可视化旅程",
+  "Les sept dossiers": "七个专题",
+  "Les dossiers": "专题",
+  "Les repères chiffrés et leurs sources": "关键数据及其来源",
+  "Comparer selon vos critères": "按您的标准比较",
+  "Comprendre": "了解",
+  "Sommaire": "目录",
+  "Réseaux mondiaux": "全球网络"
  },
  "pt": {
   "2 août 2026": "2 de agosto de 2026",
@@ -939,7 +989,17 @@
   "Copier le lien du flux RSS": "Copiar o link do feed RSS",
   "Lien copié": "Link copiado",
   "Copie impossible : ouvre le flux puis copie son adresse": "Não foi possível copiar: abra o feed e copie o endereço",
-  "Voir le flux": "Ver o feed"
+  "Voir le flux": "Ver o feed",
+  "Actualité": "Atualidades",
+  "Parcours guidé": "Percurso guiado",
+  "Parcours visuels": "Percursos visuais",
+  "Les sept dossiers": "Os sete dossiês",
+  "Les dossiers": "Dossiês",
+  "Les repères chiffrés et leurs sources": "Números-chave e respetivas fontes",
+  "Comparer selon vos critères": "Comparar segundo os seus critérios",
+  "Comprendre": "Compreender",
+  "Sommaire": "Índice",
+  "Réseaux mondiaux": "Redes mundiais"
  },
  "ar": {
   "2 août 2026": "2 أغسطس 2026",
@@ -1096,7 +1156,17 @@
   "Copier le lien du flux RSS": "نسخ رابط خلاصة RSS",
   "Lien copié": "تم نسخ الرابط",
   "Copie impossible : ouvre le flux puis copie son adresse": "تعذّر النسخ: افتح الخلاصة وانسخ عنوانها",
-  "Voir le flux": "عرض الخلاصة"
+  "Voir le flux": "عرض الخلاصة",
+  "Actualité": "المستجدات",
+  "Parcours guidé": "مسار موجّه",
+  "Parcours visuels": "مسارات مرئية",
+  "Les sept dossiers": "الملفات السبعة",
+  "Les dossiers": "الملفات",
+  "Les repères chiffrés et leurs sources": "أرقام رئيسية ومصادرها",
+  "Comparer selon vos critères": "قارن وفق معاييرك",
+  "Comprendre": "افهم",
+  "Sommaire": "المحتويات",
+  "Réseaux mondiaux": "الشبكات العالمية"
  },
  "hi": {
   "2 août 2026": "2 अगस्त 2026",
@@ -1253,7 +1323,17 @@
   "Copier le lien du flux RSS": "RSS फ़ीड लिंक कॉपी करें",
   "Lien copié": "लिंक कॉपी हो गया",
   "Copie impossible : ouvre le flux puis copie son adresse": "कॉपी नहीं हो सका: फ़ीड खोलें और उसका पता कॉपी करें",
-  "Voir le flux": "फ़ीड देखें"
+  "Voir le flux": "फ़ीड देखें",
+  "Actualité": "ताज़ा खबरें",
+  "Parcours guidé": "निर्देशित पाठ्यक्रम",
+  "Parcours visuels": "दृश्य यात्राएँ",
+  "Les sept dossiers": "सातों विषय",
+  "Les dossiers": "विषय",
+  "Les repères chiffrés et leurs sources": "मुख्य आँकड़े और उनके स्रोत",
+  "Comparer selon vos critères": "अपने मानदंडों से तुलना करें",
+  "Comprendre": "समझें",
+  "Sommaire": "विषय-सूची",
+  "Réseaux mondiaux": "वैश्विक नेटवर्क"
  },
  "ja": {
   "2 août 2026": "2026年8月2日",
@@ -1410,7 +1490,17 @@
   "Copier le lien du flux RSS": "RSSフィードのリンクをコピー",
   "Lien copié": "リンクをコピーしました",
   "Copie impossible : ouvre le flux puis copie son adresse": "コピーできませんでした。フィードを開いてアドレスをコピーしてください",
-  "Voir le flux": "フィードを表示"
+  "Voir le flux": "フィードを表示",
+  "Actualité": "最新情報",
+  "Parcours guidé": "ガイド付き学習",
+  "Parcours visuels": "ビジュアルツアー",
+  "Les sept dossiers": "7つの特集",
+  "Les dossiers": "特集",
+  "Les repères chiffrés et leurs sources": "主な数値とその出典",
+  "Comparer selon vos critères": "自分の基準で比較",
+  "Comprendre": "理解する",
+  "Sommaire": "目次",
+  "Réseaux mondiaux": "世界のネットワーク"
  },
  "ru": {
   "2 août 2026": "2 августа 2026 г.",
@@ -1567,7 +1657,17 @@
   "Copier le lien du flux RSS": "Скопировать ссылку на RSS-ленту",
   "Lien copié": "Ссылка скопирована",
   "Copie impossible : ouvre le flux puis copie son adresse": "Не удалось скопировать: откройте ленту и скопируйте её адрес",
-  "Voir le flux": "Открыть ленту"
+  "Voir le flux": "Открыть ленту",
+  "Actualité": "Новости",
+  "Parcours guidé": "Учебный маршрут",
+  "Parcours visuels": "Наглядные маршруты",
+  "Les sept dossiers": "Семь досье",
+  "Les dossiers": "Досье",
+  "Les repères chiffrés et leurs sources": "Ключевые цифры и источники",
+  "Comparer selon vos critères": "Сравнение по вашим критериям",
+  "Comprendre": "Понять",
+  "Sommaire": "Содержание",
+  "Réseaux mondiaux": "Глобальные сети"
  },
  "it": {
   "2 août 2026": "2 agosto 2026",
@@ -1724,6 +1824,16 @@
   "Copier le lien du flux RSS": "Copia il link del feed RSS",
   "Lien copié": "Link copiato",
   "Copie impossible : ouvre le flux puis copie son adresse": "Copia non riuscita: apri il feed e copia il suo indirizzo",
-  "Voir le flux": "Vedi il feed"
+  "Voir le flux": "Vedi il feed",
+  "Actualité": "Attualità",
+  "Parcours guidé": "Percorso guidato",
+  "Parcours visuels": "Percorsi visivi",
+  "Les sept dossiers": "I sette dossier",
+  "Les dossiers": "Dossier",
+  "Les repères chiffrés et leurs sources": "Cifre chiave e relative fonti",
+  "Comparer selon vos critères": "Confronta secondo i tuoi criteri",
+  "Comprendre": "Capire",
+  "Sommaire": "Indice",
+  "Réseaux mondiaux": "Reti globali"
  }
 }
