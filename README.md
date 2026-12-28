@@ -164,7 +164,7 @@ Le logo sert aussi de marque dans l'en-tête et du pied de page (`.brand-mark`, 
 - « Chercher aussi sur le Web » est désactivé par défaut. Activé, il ajoute l'outil `openrouter:web_search` (Exa, 3 résultats par recherche, 6 au total, 4 requêtes par minute et par IP, limite propre à chaque instance du Worker). La question est alors aussi transmise à Exa, et chaque recherche est facturée en plus des tokens. Les pages consultées sont listées à part des repères du corpus.
 - `npm test` vérifie le Worker avec un OpenRouter simulé (aucun coût).
 - Les traductions des ajouts récents sont dans `translation-updates.json` ; elles priment sur le catalogue généré. Elles ont été rédigées par un modèle d'IA et restent à relire.
-- La veille a été complétée le 27 décembre 2026 à partir des pages officielles liées sur chaque entrée.
+- La veille a été complétée le 28 décembre 2026 à partir des pages officielles liées sur chaque entrée.
 - Atelier « Tokens et coût » (`#atelier`) : estimation locale à partir du nombre de caractères et des tarifs de `models.js` ; rien n'est envoyé.
 - Quiz (`#quiz`) : cinq questions dont les explications renvoient aux dossiers.
 - Chaque réponse de l'assistant peut être copiée ou téléchargée en Markdown avec ses sources.
