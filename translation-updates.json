@@ -201,7 +201,14 @@
   "Anthropic teste un délai avant d'utiliser un nouveau modèle": "Anthropic tests a waiting period before using a new model",
   "Pendant 14 jours, un nouveau modèle a été réservé en interne aux travaux de sûreté et écarté de la recherche sur les capacités. L'éditeur publie le bilan de cet essai.": "For 14 days, a new model was kept for safety work internally and held back from capabilities research. The company has published its review of the trial.",
   "Anthropic révise la constitution de Claude": "Anthropic revises Claude's constitution",
-  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "This second version of the text describing the model's intended behavior is shorter and adds a section on autonomous work with other agents."
+  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "This second version of the text describing the model's intended behavior is shorter and adds a section on autonomous work with other agents.",
+  "30 décembre 2026": "30 December 2026",
+  "Washington presse la migration post-quantique face à l'IA": "Washington urges faster post-quantum migration in response to AI",
+  "Après des découvertes de laboratoires d'IA de pointe, des agences américaines, dont le NIST, listent les algorithmes à remplacer en priorité, comme DSA.": "Following findings by frontier AI labs, US agencies, including NIST, list the algorithms to replace first, such as DSA.",
+  "Communiqué du NIST": "NIST news release",
+  "29 décembre 2026": "29 December 2026",
+  "Google signale une intrusion visant des modèles Gemini": "Google reports an intrusion targeting Gemini models",
+  "Selon l'entreprise, un attaquant a obtenu des copies de code de versions de Gemini 4 Hydrogen et Carbon dans un environnement de test. Elle ne voit aucun signe d'accès aux données des clients.": "According to the company, an attacker obtained code copies of versions of Gemini 4 Hydrogen and Carbon from a testing environment. It sees no sign of access to customer data."
  },
  "es": {
   "2 août 2026": "2 de agosto de 2026",
@@ -405,7 +412,14 @@
   "Anthropic teste un délai avant d'utiliser un nouveau modèle": "Anthropic prueba un plazo de espera antes de usar un nuevo modelo",
   "Pendant 14 jours, un nouveau modèle a été réservé en interne aux travaux de sûreté et écarté de la recherche sur les capacités. L'éditeur publie le bilan de cet essai.": "Durante 14 días, un nuevo modelo se reservó internamente para trabajos de seguridad y se excluyó de la investigación sobre capacidades. La empresa publica el balance de la prueba.",
   "Anthropic révise la constitution de Claude": "Anthropic revisa la constitución de Claude",
-  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "Esta segunda versión del texto que describe el comportamiento deseado del modelo es más breve y añade una parte sobre el trabajo autónomo con otros agentes."
+  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "Esta segunda versión del texto que describe el comportamiento deseado del modelo es más breve y añade una parte sobre el trabajo autónomo con otros agentes.",
+  "30 décembre 2026": "30 de diciembre de 2026",
+  "Washington presse la migration post-quantique face à l'IA": "Washington insta a acelerar la migración poscuántica ante la IA",
+  "Après des découvertes de laboratoires d'IA de pointe, des agences américaines, dont le NIST, listent les algorithmes à remplacer en priorité, comme DSA.": "Tras hallazgos de laboratorios de IA de vanguardia, varias agencias estadounidenses, entre ellas el NIST, enumeran los algoritmos que deben sustituirse primero, como DSA.",
+  "Communiqué du NIST": "Comunicado del NIST",
+  "29 décembre 2026": "29 de diciembre de 2026",
+  "Google signale une intrusion visant des modèles Gemini": "Google informa de una intrusión contra modelos Gemini",
+  "Selon l'entreprise, un attaquant a obtenu des copies de code de versions de Gemini 4 Hydrogen et Carbon dans un environnement de test. Elle ne voit aucun signe d'accès aux données des clients.": "Según la empresa, un atacante obtuvo copias del código de versiones de Gemini 4 Hydrogen y Carbon en un entorno de pruebas. No ve indicios de acceso a datos de clientes."
  },
  "nl": {
   "2 août 2026": "2 augustus 2026",
@@ -609,7 +623,14 @@
   "Anthropic teste un délai avant d'utiliser un nouveau modèle": "Anthropic test een wachttijd voor het gebruik van een nieuw model",
   "Pendant 14 jours, un nouveau modèle a été réservé en interne aux travaux de sûreté et écarté de la recherche sur les capacités. L'éditeur publie le bilan de cet essai.": "Een nieuw model werd intern 14 dagen voorbehouden aan veiligheidswerk en niet ingezet voor onderzoek naar capaciteiten. Het bedrijf publiceert de bevindingen van deze proef.",
   "Anthropic révise la constitution de Claude": "Anthropic herziet de grondwet van Claude",
-  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "Deze tweede versie van de tekst die het beoogde gedrag van het model beschrijft, is korter en bevat een nieuw deel over autonoom werken met andere agents."
+  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "Deze tweede versie van de tekst die het beoogde gedrag van het model beschrijft, is korter en bevat een nieuw deel over autonoom werken met andere agents.",
+  "30 décembre 2026": "30 december 2026",
+  "Washington presse la migration post-quantique face à l'IA": "Washington dringt aan op snellere post-kwantummigratie vanwege AI",
+  "Après des découvertes de laboratoires d'IA de pointe, des agences américaines, dont le NIST, listent les algorithmes à remplacer en priorité, comme DSA.": "Na bevindingen van toonaangevende AI-labs sommen Amerikaanse instanties, waaronder NIST, de algoritmen op die als eerste vervangen moeten worden, zoals DSA.",
+  "Communiqué du NIST": "Persbericht van NIST",
+  "29 décembre 2026": "29 december 2026",
+  "Google signale une intrusion visant des modèles Gemini": "Google meldt een inbraak gericht op Gemini-modellen",
+  "Selon l'entreprise, un attaquant a obtenu des copies de code de versions de Gemini 4 Hydrogen et Carbon dans un environnement de test. Elle ne voit aucun signe d'accès aux données des clients.": "Volgens het bedrijf heeft een aanvaller in een testomgeving kopieën van code van versies van Gemini 4 Hydrogen en Carbon bemachtigd. Het ziet geen aanwijzingen voor toegang tot klantgegevens."
  },
  "de": {
   "2 août 2026": "2. August 2026",
@@ -813,7 +834,14 @@
   "Anthropic teste un délai avant d'utiliser un nouveau modèle": "Anthropic testet eine Wartezeit vor dem Einsatz eines neuen Modells",
   "Pendant 14 jours, un nouveau modèle a été réservé en interne aux travaux de sûreté et écarté de la recherche sur les capacités. L'éditeur publie le bilan de cet essai.": "14 Tage lang war ein neues Modell intern der Sicherheitsarbeit vorbehalten und von der Fähigkeitsforschung ausgeschlossen. Der Anbieter veröffentlicht die Bilanz dieses Versuchs.",
   "Anthropic révise la constitution de Claude": "Anthropic überarbeitet die Verfassung von Claude",
-  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "Diese zweite Fassung des Textes, der das angestrebte Verhalten des Modells beschreibt, ist kürzer und enthält einen neuen Abschnitt zur autonomen Arbeit mit anderen Agenten."
+  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "Diese zweite Fassung des Textes, der das angestrebte Verhalten des Modells beschreibt, ist kürzer und enthält einen neuen Abschnitt zur autonomen Arbeit mit anderen Agenten.",
+  "30 décembre 2026": "30. Dezember 2026",
+  "Washington presse la migration post-quantique face à l'IA": "Washington drängt angesichts von KI auf schnellere Post-Quanten-Migration",
+  "Après des découvertes de laboratoires d'IA de pointe, des agences américaines, dont le NIST, listent les algorithmes à remplacer en priorité, comme DSA.": "Nach Erkenntnissen führender KI-Labore nennen US-Behörden, darunter das NIST, die vorrangig zu ersetzenden Algorithmen, etwa DSA.",
+  "Communiqué du NIST": "Mitteilung des NIST",
+  "29 décembre 2026": "29. Dezember 2026",
+  "Google signale une intrusion visant des modèles Gemini": "Google meldet Einbruch mit Ziel Gemini-Modelle",
+  "Selon l'entreprise, un attaquant a obtenu des copies de code de versions de Gemini 4 Hydrogen et Carbon dans un environnement de test. Elle ne voit aucun signe d'accès aux données des clients.": "Nach Angaben des Unternehmens hat sich ein Angreifer in einer Testumgebung Kopien von Code von Versionen von Gemini 4 Hydrogen und Carbon verschafft. Es sieht keine Anzeichen für einen Zugriff auf Kundendaten."
  },
  "zh-CN": {
   "2 août 2026": "2026年8月2日",
@@ -1017,7 +1045,14 @@
   "Anthropic teste un délai avant d'utiliser un nouveau modèle": "Anthropic 试行新模型使用前的等待期",
   "Pendant 14 jours, un nouveau modèle a été réservé en interne aux travaux de sûreté et écarté de la recherche sur les capacités. L'éditeur publie le bilan de cet essai.": "在 14 天内，一款新模型在内部仅供安全工作使用，不得用于能力研究。该公司公布了此次试行的总结。",
   "Anthropic révise la constitution de Claude": "Anthropic 修订 Claude 的宪法",
-  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "这份描述模型预期行为的文本的第二版更为简短，并新增了关于与其他智能体协作开展自主工作的章节。"
+  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "这份描述模型预期行为的文本的第二版更为简短，并新增了关于与其他智能体协作开展自主工作的章节。",
+  "30 décembre 2026": "2026年12月30日",
+  "Washington presse la migration post-quantique face à l'IA": "面对AI进展，美国政府敦促加快后量子密码迁移",
+  "Après des découvertes de laboratoires d'IA de pointe, des agences américaines, dont le NIST, listent les algorithmes à remplacer en priorité, comme DSA.": "鉴于前沿AI实验室的发现，包括NIST在内的美国机构列出了应优先替换的算法，例如DSA。",
+  "Communiqué du NIST": "NIST新闻稿",
+  "29 décembre 2026": "2026年12月29日",
+  "Google signale une intrusion visant des modèles Gemini": "谷歌通报针对Gemini模型的入侵事件",
+  "Selon l'entreprise, un attaquant a obtenu des copies de code de versions de Gemini 4 Hydrogen et Carbon dans un environnement de test. Elle ne voit aucun signe d'accès aux données des clients.": "据该公司称，攻击者从一个测试环境中获取了Gemini 4 Hydrogen和Carbon部分版本的代码副本。公司称没有发现客户数据被访问的迹象。"
  },
  "pt": {
   "2 août 2026": "2 de agosto de 2026",
@@ -1221,7 +1256,14 @@
   "Anthropic teste un délai avant d'utiliser un nouveau modèle": "A Anthropic testa um prazo de espera antes de usar um novo modelo",
   "Pendant 14 jours, un nouveau modèle a été réservé en interne aux travaux de sûreté et écarté de la recherche sur les capacités. L'éditeur publie le bilan de cet essai.": "Durante 14 dias, um novo modelo foi reservado internamente a trabalhos de segurança e excluído da investigação sobre capacidades. A empresa publica o balanço deste ensaio.",
   "Anthropic révise la constitution de Claude": "A Anthropic revê a constituição do Claude",
-  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "Esta segunda versão do texto que descreve o comportamento pretendido para o modelo é mais curta e acrescenta uma parte sobre o trabalho autónomo com outros agentes."
+  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "Esta segunda versão do texto que descreve o comportamento pretendido para o modelo é mais curta e acrescenta uma parte sobre o trabalho autónomo com outros agentes.",
+  "30 décembre 2026": "30 de dezembro de 2026",
+  "Washington presse la migration post-quantique face à l'IA": "Washington pede migração pós-quântica mais rápida perante a IA",
+  "Après des découvertes de laboratoires d'IA de pointe, des agences américaines, dont le NIST, listent les algorithmes à remplacer en priorité, comme DSA.": "Na sequência de descobertas de laboratórios de IA de ponta, agências dos EUA, incluindo o NIST, indicam os algoritmos a substituir primeiro, como o DSA.",
+  "Communiqué du NIST": "Comunicado do NIST",
+  "29 décembre 2026": "29 de dezembro de 2026",
+  "Google signale une intrusion visant des modèles Gemini": "Google comunica uma intrusão contra modelos Gemini",
+  "Selon l'entreprise, un attaquant a obtenu des copies de code de versions de Gemini 4 Hydrogen et Carbon dans un environnement de test. Elle ne voit aucun signe d'accès aux données des clients.": "Segundo a empresa, um atacante obteve cópias de código de versões do Gemini 4 Hydrogen e Carbon num ambiente de testes. A empresa não vê sinais de acesso a dados de clientes."
  },
  "ar": {
   "2 août 2026": "2 أغسطس 2026",
@@ -1425,7 +1467,14 @@
   "Anthropic teste un délai avant d'utiliser un nouveau modèle": "أنثروبيك تختبر فترة انتظار قبل استخدام نموذج جديد",
   "Pendant 14 jours, un nouveau modèle a été réservé en interne aux travaux de sûreté et écarté de la recherche sur les capacités. L'éditeur publie le bilan de cet essai.": "على مدى 14 يومًا، خُصّص نموذج جديد داخليًا لأعمال السلامة واستُبعد من أبحاث القدرات. ونشرت الشركة حصيلة هذه التجربة.",
   "Anthropic révise la constitution de Claude": "أنثروبيك تراجع دستور Claude",
-  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "هذه النسخة الثانية من النص الذي يصف السلوك المنشود للنموذج أقصر، وتضيف قسمًا عن العمل المستقل مع وكلاء آخرين."
+  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "هذه النسخة الثانية من النص الذي يصف السلوك المنشود للنموذج أقصر، وتضيف قسمًا عن العمل المستقل مع وكلاء آخرين.",
+  "30 décembre 2026": "30 ديسمبر 2026",
+  "Washington presse la migration post-quantique face à l'IA": "واشنطن تحثّ على تسريع الانتقال إلى التشفير ما بعد الكمي في مواجهة الذكاء الاصطناعي",
+  "Après des découvertes de laboratoires d'IA de pointe, des agences américaines, dont le NIST, listent les algorithmes à remplacer en priorité, comme DSA.": "إثر اكتشافات توصلت إليها مختبرات رائدة للذكاء الاصطناعي، حددت وكالات أمريكية، منها NIST، الخوارزميات التي يجب استبدالها أولاً، مثل DSA.",
+  "Communiqué du NIST": "بيان NIST",
+  "29 décembre 2026": "29 ديسمبر 2026",
+  "Google signale une intrusion visant des modèles Gemini": "Google تعلن عن اختراق استهدف نماذج Gemini",
+  "Selon l'entreprise, un attaquant a obtenu des copies de code de versions de Gemini 4 Hydrogen et Carbon dans un environnement de test. Elle ne voit aucun signe d'accès aux données des clients.": "وفقاً للشركة، حصل مهاجم على نسخ من شيفرة إصدارات من Gemini 4 Hydrogen وCarbon من بيئة اختبار. ولا ترى الشركة أي مؤشر على الوصول إلى بيانات العملاء."
  },
  "hi": {
   "2 août 2026": "2 अगस्त 2026",
@@ -1629,7 +1678,14 @@
   "Anthropic teste un délai avant d'utiliser un nouveau modèle": "Anthropic ने नए मॉडल के उपयोग से पहले प्रतीक्षा अवधि का परीक्षण किया",
   "Pendant 14 jours, un nouveau modèle a été réservé en interne aux travaux de sûreté et écarté de la recherche sur les capacités. L'éditeur publie le bilan de cet essai.": "14 दिनों तक एक नए मॉडल को आंतरिक रूप से सुरक्षा कार्य के लिए आरक्षित रखा गया और क्षमता संबंधी शोध से दूर रखा गया। कंपनी ने इस परीक्षण के निष्कर्ष प्रकाशित किए हैं।",
   "Anthropic révise la constitution de Claude": "Anthropic ने Claude के संविधान में संशोधन किया",
-  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "मॉडल के अपेक्षित व्यवहार का वर्णन करने वाले इस पाठ का दूसरा संस्करण छोटा है और इसमें अन्य एजेंटों के साथ स्वायत्त कार्य पर एक नया भाग जोड़ा गया है।"
+  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "मॉडल के अपेक्षित व्यवहार का वर्णन करने वाले इस पाठ का दूसरा संस्करण छोटा है और इसमें अन्य एजेंटों के साथ स्वायत्त कार्य पर एक नया भाग जोड़ा गया है।",
+  "30 décembre 2026": "30 दिसंबर 2026",
+  "Washington presse la migration post-quantique face à l'IA": "AI के मद्देनज़र वॉशिंगटन ने पोस्ट-क्वांटम माइग्रेशन तेज़ करने का आग्रह किया",
+  "Après des découvertes de laboratoires d'IA de pointe, des agences américaines, dont le NIST, listent les algorithmes à remplacer en priorité, comme DSA.": "अग्रणी AI प्रयोगशालाओं की खोजों के बाद, NIST सहित अमेरिकी एजेंसियों ने प्राथमिकता से बदले जाने वाले एल्गोरिदम बताए हैं, जैसे DSA।",
+  "Communiqué du NIST": "NIST की विज्ञप्ति",
+  "29 décembre 2026": "29 दिसंबर 2026",
+  "Google signale une intrusion visant des modèles Gemini": "Google ने Gemini मॉडलों को निशाना बनाने वाली घुसपैठ की जानकारी दी",
+  "Selon l'entreprise, un attaquant a obtenu des copies de code de versions de Gemini 4 Hydrogen et Carbon dans un environnement de test. Elle ne voit aucun signe d'accès aux données des clients.": "कंपनी के अनुसार, एक हमलावर ने एक परीक्षण परिवेश से Gemini 4 Hydrogen और Carbon के कुछ संस्करणों के कोड की प्रतियां हासिल कीं। कंपनी को ग्राहक डेटा तक पहुंच का कोई संकेत नहीं मिला है।"
  },
  "ja": {
   "2 août 2026": "2026年8月2日",
@@ -1833,7 +1889,14 @@
   "Anthropic teste un délai avant d'utiliser un nouveau modèle": "Anthropic、新モデル利用前の待機期間を試行",
   "Pendant 14 jours, un nouveau modèle a été réservé en interne aux travaux de sûreté et écarté de la recherche sur les capacités. L'éditeur publie le bilan de cet essai.": "14日間、新モデルの社内利用を安全性に関する作業に限り、能力向上の研究には使わないようにしました。同社はこの試行の結果を公開しています。",
   "Anthropic révise la constitution de Claude": "Anthropic、Claudeの憲法を改訂",
-  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "モデルに求める振る舞いを記した文書の第2版で、より短くなり、他のエージェントとの自律的な作業に関する節が加わりました。"
+  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "モデルに求める振る舞いを記した文書の第2版で、より短くなり、他のエージェントとの自律的な作業に関する節が加わりました。",
+  "30 décembre 2026": "2026年12月30日",
+  "Washington presse la migration post-quantique face à l'IA": "AIを受け、米政府が耐量子暗号への移行加速を要請",
+  "Après des découvertes de laboratoires d'IA de pointe, des agences américaines, dont le NIST, listent les algorithmes à remplacer en priorité, comme DSA.": "最先端AI研究所の発見を受け、NISTを含む米国の機関が、DSAなど優先的に置き換えるべきアルゴリズムを示した。",
+  "Communiqué du NIST": "NISTの発表",
+  "29 décembre 2026": "2026年12月29日",
+  "Google signale une intrusion visant des modèles Gemini": "Google、Geminiモデルを狙った侵入を公表",
+  "Selon l'entreprise, un attaquant a obtenu des copies de code de versions de Gemini 4 Hydrogen et Carbon dans un environnement de test. Elle ne voit aucun signe d'accès aux données des clients.": "同社によると、攻撃者はテスト環境からGemini 4 HydrogenとCarbonの一部バージョンのコードのコピーを入手した。顧客データへのアクセスの形跡はないとしている。"
  },
  "ru": {
   "2 août 2026": "2 августа 2026 г.",
@@ -2037,7 +2100,14 @@
   "Anthropic teste un délai avant d'utiliser un nouveau modèle": "Anthropic испытывает период ожидания перед использованием новой модели",
   "Pendant 14 jours, un nouveau modèle a été réservé en interne aux travaux de sûreté et écarté de la recherche sur les capacités. L'éditeur publie le bilan de cet essai.": "В течение 14 дней новая модель внутри компании предназначалась для работ по безопасности и не допускалась к исследованиям возможностей. Компания опубликовала итоги эксперимента.",
   "Anthropic révise la constitution de Claude": "Anthropic пересматривает конституцию Claude",
-  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "Вторая версия текста, описывающего желаемое поведение модели, стала короче и дополнена разделом об автономной работе с другими агентами."
+  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "Вторая версия текста, описывающего желаемое поведение модели, стала короче и дополнена разделом об автономной работе с другими агентами.",
+  "30 décembre 2026": "30 декабря 2026 г.",
+  "Washington presse la migration post-quantique face à l'IA": "Вашингтон призывает ускорить переход на постквантовую криптографию из-за ИИ",
+  "Après des découvertes de laboratoires d'IA de pointe, des agences américaines, dont le NIST, listent les algorithmes à remplacer en priorité, comme DSA.": "После открытий ведущих лабораторий ИИ американские ведомства, включая NIST, перечислили алгоритмы, которые нужно заменить в первую очередь, например DSA.",
+  "Communiqué du NIST": "Сообщение NIST",
+  "29 décembre 2026": "29 декабря 2026 г.",
+  "Google signale une intrusion visant des modèles Gemini": "Google сообщает о вторжении, нацеленном на модели Gemini",
+  "Selon l'entreprise, un attaquant a obtenu des copies de code de versions de Gemini 4 Hydrogen et Carbon dans un environnement de test. Elle ne voit aucun signe d'accès aux données des clients.": "По данным компании, злоумышленник получил копии кода версий Gemini 4 Hydrogen и Carbon из тестовой среды. Признаков доступа к данным клиентов компания не видит."
  },
  "it": {
   "2 août 2026": "2 agosto 2026",
@@ -2241,6 +2311,13 @@
   "Anthropic teste un délai avant d'utiliser un nouveau modèle": "Anthropic sperimenta un periodo di attesa prima di usare un nuovo modello",
   "Pendant 14 jours, un nouveau modèle a été réservé en interne aux travaux de sûreté et écarté de la recherche sur les capacités. L'éditeur publie le bilan de cet essai.": "Per 14 giorni un nuovo modello è stato riservato internamente ai lavori sulla sicurezza ed escluso dalla ricerca sulle capacità. L'azienda pubblica il bilancio della prova.",
   "Anthropic révise la constitution de Claude": "Anthropic rivede la costituzione di Claude",
-  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "Questa seconda versione del testo che descrive il comportamento auspicato del modello è più breve e aggiunge una parte sul lavoro autonomo con altri agenti."
+  "Cette deuxième version du texte qui décrit le comportement visé pour le modèle est plus courte et ajoute une partie sur le travail autonome avec d'autres agents.": "Questa seconda versione del testo che descrive il comportamento auspicato del modello è più breve e aggiunge una parte sul lavoro autonomo con altri agenti.",
+  "30 décembre 2026": "30 dicembre 2026",
+  "Washington presse la migration post-quantique face à l'IA": "Washington sollecita una migrazione post-quantistica più rapida di fronte all'IA",
+  "Après des découvertes de laboratoires d'IA de pointe, des agences américaines, dont le NIST, listent les algorithmes à remplacer en priorité, comme DSA.": "In seguito a scoperte di laboratori di IA di frontiera, alcune agenzie statunitensi, tra cui il NIST, elencano gli algoritmi da sostituire per primi, come DSA.",
+  "Communiqué du NIST": "Comunicato del NIST",
+  "29 décembre 2026": "29 dicembre 2026",
+  "Google signale une intrusion visant des modèles Gemini": "Google segnala un'intrusione mirata ai modelli Gemini",
+  "Selon l'entreprise, un attaquant a obtenu des copies de code de versions de Gemini 4 Hydrogen et Carbon dans un environnement de test. Elle ne voit aucun signe d'accès aux données des clients.": "Secondo l'azienda, un aggressore ha ottenuto copie del codice di versioni di Gemini 4 Hydrogen e Carbon da un ambiente di test. L'azienda non rileva segni di accesso ai dati dei clienti."
  }
 }
